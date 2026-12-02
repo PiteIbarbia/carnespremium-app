@@ -113,11 +113,38 @@
 * **Saldo Negativo (-)** = **Tenemos saldo a favor del cliente** (pagó de más o tiene crédito). Aparece con etiqueta verde: `+$X a favor`.
 * **Saldo Cero ($0)** = Cuenta al día (`✅ Al día`).
 
-### B. Criterio Contable de Proveedor (`cta cte Lucas`)
-Ubicado en la pestaña **`⚙️ Ajustes`**:
-* **Saldo Positivo (+)** = **Deuda con Lucas** por mercadería entregada que aún no se pagó (`🔴 Deuda carne: $X`).
-* **Saldo Negativo (-)** = **Saldo a favor con Lucas** (se pagó por adelantado o hubo devolución). Aparece en verde (`🟢 A favor: $X`).
-* **Registrar Movimiento:** Cada vez que le pagues a Lucas o recibas una factura/entrega de carne, anota la fecha (`DD/MM/AAAA`), concepto, costo de carne o monto pagado y presiona **`➕ Guardar Movimiento`**.
+### B. Cuenta Corriente de Proveedor (`cta cte Lucas`)
+Ubicada en la pestaña **`⚙️ Ajustes`** (panel *"🤝 Cuenta Corriente Proveedor (Lucas)"*):
+
+* **Criterio de Saldos:**
+  * **Saldo Positivo (+)** = **Deuda con Lucas** por mercadería entregada que aún no se pagó (`🔴 Saldo: $X (Deuda carne)`).
+  * **Saldo Negativo (-)** = **Saldo a favor con Lucas** (pagaste de más o te debe dinero / mercadería). Aparece en verde (`🟢 Saldo: +$X (A favor)`).
+  * **Saldo Cero ($0)** = Cuenta al día (`Al día ($0)`).
+  * *Fórmula automática de cada movimiento:* `Nuevo Saldo = Saldo Anterior + Costo Carne - Pago`.
+
+* **1. Cómo registrar un movimiento nuevo:**
+  * Cada vez que le pagues a Lucas o recibas mercadería, completá **Fecha**, **Concepto**, **Pago ($)** (lo que abonaste) y/o **Costo Carne ($)** (lo que retiraste), elegí el **Medio** y presioná **`➕ Registrar Movimiento`**.
+
+* **2. Cómo dejar la cuenta corriente en `$0` (Saldar / Conciliar):**
+  * **Opción A — Botón automático `⚖️ Saldar a $0` (1 clic):**
+    1. En la cabecera del panel *"Cuenta Corriente Proveedor (Lucas)"*, junto a la etiqueta del saldo actual, presioná el botón **`⚖️ Saldar a $0`**.
+    2. La app calcula automáticamente el monto exacto que falta para llegar a cero:
+       * Si debías dinero (`+$X`), te propone registrar un **Pago** por `$X`.
+       * Si tenías saldo a favor (`-$X`), te propone registrar un **Ajuste / Liquidación** por `$X`.
+    3. Confirmá el cartel y el saldo pasará inmediatamente a **`Al día ($0)`**, actualizándose también en tu hoja `cta cte Lucas` de Google Sheets.
+  * **Opción B — Carga manual de ajuste o pago exacto:**
+    * Si debés `$50.000`, cargá un movimiento con `Pago ($): 50000` y `Costo Carne ($): 0`.
+    * Si tenés `$50.000` a favor y querés llevar la cuenta a cero (por liquidación o ajuste), cargá un movimiento con `Pago ($): 0` y `Costo Carne ($): 50000` (con concepto *"Ajuste / Liquidación a $0"*).
+
+* **3. Cómo corregir o editar movimientos del proveedor:**
+  1. En la lista de movimientos (ordenada del más reciente al más antiguo), buscá el movimiento que querés modificar.
+  2. Tocá el botón del lápiz **`✏️`** a la derecha de ese movimiento.
+  3. Corregí la **Fecha**, **Concepto**, **Pago ($)**, **Costo Carne ($)**, **Medio** o **Notas**.
+  4. Presioná **`💾 Guardar Cambios`**.
+  5. **Recálculo automático:** La app recalcula en cadena el saldo acumulado de ese movimiento y de todos los posteriores, y sincroniza la tabla corregida con la hoja `cta cte Lucas` de Google Sheets.
+
+* **4. Cómo eliminar un movimiento erróneo o duplicado:**
+  * Tocá el botón del tachito **`🗑️`** directamente en el renglón del movimiento (o dentro de la ventana de edición **`✏️`**) y confirmá. Todos los saldos acumulados posteriores se recalculan automáticamente.
 
 ---
 
@@ -172,5 +199,7 @@ La aplicación y tu planilla de Google Sheets funcionan de manera **bidirecciona
 | Entregar comprobante digital | Ticket Modal | Tocar "Ticket x WhatsApp" |
 | Cliente consulta su saldo de cuenta corriente | `👥 Clientes` | Buscar por nombre: si está en rojo **Debe**, si está en verde **Tiene a favor** |
 | Se le paga carne a Lucas | `⚙️ Ajustes` | Cargar pago en "Cuenta Corriente Proveedor" |
+| Dejar cuenta de Lucas en $0 | `⚙️ Ajustes` | Tocar **`⚖️ Saldar a $0`** o cargar ajuste exacto |
+| Corregir o borrar movimiento de Lucas | `⚙️ Ajustes` | Tocar **`✏️`** (Editar) o **`🗑️`** (Eliminar) en el movimiento |
 | Corregir un error de pesaje o cobro | `📊 Métricas` | Buscar la venta y tocar el lápiz `✏️` para editar |
 | Traer datos nuevos cargados en Excel | `⚙️ Ajustes` | Tocar "🔄 Sincronizar Ahora" |

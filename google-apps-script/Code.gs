@@ -341,7 +341,7 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    // H. GUARDAR MOVIMIENTO DE PROVEEDOR (cta cte Lucas)
+    // H. GUARDAR MOVIMIENTO INDIVIDUAL DE PROVEEDOR (cta cte Lucas)
     if (action === 'guardar_proveedor') {
       let sheetLucas = obtenerHoja(ss, ['cta cte Lucas', 'Cta cte Lucas', 'PROVEEDOR', 'Proveedor', 'Lucas']);
       if (!sheetLucas) {
@@ -349,17 +349,63 @@ function doPost(e) {
         sheetLucas.appendRow(['fecha', 'concepto', 'Medio d pago', 'pague', 'costo carne', 'saldo', 'notas']);
       }
       const m = payload.movimiento;
-      sheetLucas.appendRow([
+      // Buscar última fila con datos reales (evitando filas de plantilla vacías con saldo=0)
+      const values = sheetLucas.getDataRange().getValues();
+      let lastDataRow = 1;
+      for (let i = 1; i < values.length; i++) {
+        if (values[i][0] !== '' || values[i][1] !== '' || values[i][3] !== '' || values[i][4] !== '') {
+          lastDataRow = i + 1;
+        }
+      }
+      const nextRow = lastDataRow + 1;
+      const formulaSaldo = nextRow === 2 ? '=E2-D2' : '=F' + (nextRow - 1) + '+E' + nextRow + '-D' + nextRow;
+
+      sheetLucas.getRange(nextRow, 1, 1, 7).setValues([[
         m.fecha || Utilities.formatDate(new Date(), "GMT-3", "yyyy-MM-dd"),
         m.concepto || 'Movimiento',
         m.medio_pago || 'MercadoPago',
         Number(m.pago_a_proveedor) || 0,
         Number(m.costo_carne) || 0,
-        Number(m.saldo) || 0,
+        formulaSaldo,
         m.notas || ''
-      ]);
+      ]]);
 
       return ContentService.createTextOutput(JSON.stringify({ status: 'success', message: 'Movimiento de Lucas registrado' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // H2. SINCRONIZAR TABLA COMPLETA DE PROVEEDOR (EDICIONES, ELIMINACIONES O SALDAR A $0)
+    if (action === 'sincronizar_proveedor') {
+      let sheetLucas = obtenerHoja(ss, ['cta cte Lucas', 'Cta cte Lucas', 'PROVEEDOR', 'Proveedor', 'Lucas']);
+      if (!sheetLucas) {
+        sheetLucas = ss.insertSheet('cta cte Lucas');
+        sheetLucas.appendRow(['fecha', 'concepto', 'Medio d pago', 'pague', 'costo carne', 'saldo', 'notas']);
+      }
+
+      const lista = payload.proveedor || [];
+      const lastRow = sheetLucas.getLastRow();
+      if (lastRow > 1) {
+        sheetLucas.getRange(2, 1, lastRow - 1, Math.max(7, sheetLucas.getLastColumn())).clearContent();
+      }
+
+      if (lista.length > 0) {
+        const rows = lista.map(function(m, idx) {
+          const rowNum = idx + 2;
+          const formulaSaldo = rowNum === 2 ? '=E2-D2' : '=F' + (rowNum - 1) + '+E' + rowNum + '-D' + rowNum;
+          return [
+            m.fecha ? String(m.fecha).split('T')[0] : '',
+            m.concepto || 'Movimiento',
+            m.medio_pago || 'MercadoPago',
+            Number(m.pago_a_proveedor) || 0,
+            Number(m.costo_carne) || 0,
+            formulaSaldo,
+            m.notas || ''
+          ];
+        });
+        sheetLucas.getRange(2, 1, rows.length, 7).setValues(rows);
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({ status: 'success', message: 'Cuenta corriente de Lucas actualizada (' + lista.length + ' movimientos)' }))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -562,7 +608,8 @@ function leerLucasComoJSON(sheet) {
 
   for (let i = 1; i < rows.length; i++) {
     const row = rows[i];
-    if (row.every(c => c === '')) continue;
+    // Ignorar filas de plantilla donde fecha, concepto, pago y costo estén vacíos (aunque saldo sea 0 por fórmula)
+    if (row[0] === '' && row[1] === '' && row[3] === '' && row[4] === '') continue;
 
     let obj = {};
     for (let j = 0; j < headers.length; j++) {

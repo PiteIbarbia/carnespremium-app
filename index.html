@@ -473,12 +473,15 @@
     <section id="tab-config" class="tab-content">
       <!-- CUENTA CORRIENTE PROVEEDOR -->
       <div class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">🤝 Cuenta Corriente Proveedor</h2>
-          <span id="proveedorSaldoBadge" class="badge badge-green">$ 0</span>
+        <div class="panel-header" style="flex-wrap: wrap; gap: 8px;">
+          <h2 class="panel-title">🤝 Cuenta Corriente Proveedor (Lucas)</h2>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span id="proveedorSaldoBadge" class="badge badge-green">$ 0</span>
+            <button type="button" id="btnSaldarProveedor" class="btn btn-sm btn-secondary" style="width: auto; border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7;" title="Genera el movimiento de ajuste o cancelación para dejar la cuenta en $0">⚖️ Saldar a $0</button>
+          </div>
         </div>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-          Conciliación entre costo de carne retirada vs transferencias y pagos efectuados.
+          Conciliación entre costo de carne retirada vs transferencias y pagos efectuados. Positivo = deuda con Lucas | Negativo = saldo a favor.
         </p>
 
         <form id="proveedorForm" style="margin-bottom: 16px; background: var(--bg-input); padding: 12px; border-radius: var(--radius-md);">
@@ -489,17 +492,17 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="provConcepto">Concepto</label>
-              <input type="text" id="provConcepto" class="form-control" placeholder="Mercadería semana / Transferencia" required>
+              <input type="text" id="provConcepto" class="form-control" placeholder="Mercadería semana / Transferencia / Ajuste" required>
             </div>
           </div>
           <div class="grid-3">
             <div class="form-group">
               <label class="form-label" for="provPago">Pago ($)</label>
-              <input type="number" id="provPago" class="form-control" placeholder="$ 0">
+              <input type="number" id="provPago" class="form-control" step="any" placeholder="$ 0">
             </div>
             <div class="form-group">
               <label class="form-label" for="provCosto">Costo Carne ($)</label>
-              <input type="number" id="provCosto" class="form-control" placeholder="$ 0">
+              <input type="number" id="provCosto" class="form-control" step="any" placeholder="$ 0">
             </div>
             <div class="form-group">
               <label class="form-label" for="provMedio">Medio</label>
@@ -507,13 +510,18 @@
                 <option value="MercadoPago">MercadoPago</option>
                 <option value="Transferencia">Transferencia</option>
                 <option value="Efectivo">Efectivo</option>
+                <option value="Ajuste">Ajuste / Compensación</option>
               </select>
             </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="provNotas">Notas (opcional)</label>
+            <input type="text" id="provNotas" class="form-control" placeholder="Detalle adicional o motivo de ajuste">
           </div>
           <button type="submit" class="btn btn-sm btn-primary" style="width: auto;">➕ Registrar Movimiento</button>
         </form>
 
-        <div id="proveedorList" class="item-list" style="max-height: 250px;"></div>
+        <div id="proveedorList" class="item-list" style="max-height: 360px;"></div>
       </div>
 
       <!-- AJUSTES GOOGLE SHEETS -->
@@ -827,6 +835,59 @@
         <div style="display: flex; gap: 8px;">
           <button type="submit" class="btn btn-primary" style="flex: 2;">💾 Guardar Corrección</button>
           <button type="button" id="btnDeleteSaleFromModal" class="btn btn-secondary" style="flex: 1; border-color: var(--accent-rose); color: var(--accent-rose);">🗑️ Eliminar Venta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR / CORREGIR MOVIMIENTO PROVEEDOR (LUCAS) -->
+  <div id="editProvModal" class="modal-overlay">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <div>
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff;">Editar Movimiento Proveedor</h3>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Los saldos acumulados se recalcularán automáticamente.</div>
+        </div>
+        <button id="btnCloseProvEditModal" class="btn btn-sm btn-secondary" style="width: auto;">✕</button>
+      </div>
+      <form id="provEditForm">
+        <input type="hidden" id="editProvId">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="editProvFecha">Fecha</label>
+            <input type="date" id="editProvFecha" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editProvConcepto">Concepto</label>
+            <input type="text" id="editProvConcepto" class="form-control" required>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="editProvPago">Pago ($)</label>
+            <input type="number" id="editProvPago" class="form-control" step="any" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editProvCosto">Costo Carne ($)</label>
+            <input type="number" id="editProvCosto" class="form-control" step="any" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editProvMedio">Medio</label>
+            <select id="editProvMedio" class="form-control">
+              <option value="MercadoPago">MercadoPago</option>
+              <option value="Transferencia">Transferencia</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Ajuste">Ajuste / Compensación</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editProvNotas">Notas</label>
+          <input type="text" id="editProvNotas" class="form-control">
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="submit" class="btn btn-primary" style="flex: 2;">💾 Guardar Cambios</button>
+          <button type="button" id="btnDeleteProvFromModal" class="btn btn-secondary" style="flex: 1; border-color: var(--accent-rose); color: var(--accent-rose);">🗑️ Eliminar</button>
         </div>
       </form>
     </div>

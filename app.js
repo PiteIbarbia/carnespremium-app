@@ -214,6 +214,7 @@ async function loadInitialData() {
       saveLocalData();
     }
 
+    recalculateProveedorBalances();
     calculateClientBalances();
     populateProductSelects();
     populateClientDatalists();
@@ -721,6 +722,23 @@ function setupEventListeners() {
     btnExportAll.addEventListener('click', exportarTodasLasVentasASheets);
   }
   document.getElementById('btnExportJson').addEventListener('click', exportarBackupJSON);
+
+  // CUENTA CORRIENTE PROVEEDOR (Saldar / Editar / Eliminar)
+  const btnSaldarProv = document.getElementById('btnSaldarProveedor');
+  if (btnSaldarProv) btnSaldarProv.addEventListener('click', saldarCuentaProveedor);
+
+  const btnCloseProvEdit = document.getElementById('btnCloseProvEditModal');
+  if (btnCloseProvEdit) {
+    btnCloseProvEdit.addEventListener('click', () => {
+      document.getElementById('editProvModal').classList.remove('active');
+    });
+  }
+
+  const provEditForm = document.getElementById('provEditForm');
+  if (provEditForm) provEditForm.addEventListener('submit', handleSaveEditProveedor);
+
+  const btnDeleteProvModal = document.getElementById('btnDeleteProvFromModal');
+  if (btnDeleteProvModal) btnDeleteProvModal.addEventListener('click', handleDeleteProvFromModal);
 }
 
 // Función global para aplicar oferta al input de precio
@@ -1919,6 +1937,59 @@ window.abrirFichaCliente = function(nombreCliente) {
 // ====================================================================
 // 13. CUENTA CORRIENTE PROVEEDOR (CONCILIACIÓN)
 // ====================================================================
+function recalculateProveedorBalances() {
+  if (!Array.isArray(AppState.proveedor)) {
+    AppState.proveedor = [];
+    return 0;
+  }
+
+  // Asegurar que cada movimiento tenga un ID único y valores numéricos limpios
+  AppState.proveedor.forEach((m, idx) => {
+    if (m.id === undefined || m.id === null || m.id === '') {
+      m.id = String(idx + 1);
+    } else {
+      m.id = String(m.id);
+    }
+    m.pago_a_proveedor = Number(m.pago_a_proveedor) || 0;
+    m.costo_carne = Number(m.costo_carne) || 0;
+  });
+
+  // Si un movimiento antiguo quedó invertido arriba de todo por unshift, reubicar al final según fecha
+  if (AppState.proveedor.length > 1) {
+    const firstDate = AppState.proveedor[0].fecha || '';
+    const lastDate = AppState.proveedor[AppState.proveedor.length - 1].fecha || '';
+    if (firstDate > '2026-10-17' && firstDate > lastDate) {
+      AppState.proveedor.sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+    }
+  }
+
+  let runningSaldo = 0;
+  AppState.proveedor.forEach(m => {
+    runningSaldo = Math.round((runningSaldo + m.costo_carne - m.pago_a_proveedor) * 100) / 100;
+    m.saldo = runningSaldo;
+  });
+
+  return runningSaldo;
+}
+
+function getProveedorCurrentSaldo() {
+  if (!AppState.proveedor || AppState.proveedor.length === 0) return 0;
+  return Number(AppState.proveedor[AppState.proveedor.length - 1].saldo) || 0;
+}
+
+function syncProveedorConSheets() {
+  if (!AppState.sheetsApiUrl) return;
+  updateStatusBadge('syncing');
+  fetch(AppState.sheetsApiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'sincronizar_proveedor', proveedor: AppState.proveedor })
+  })
+    .then(r => r.json())
+    .then(() => updateStatusBadge('connected'))
+    .catch(() => updateStatusBadge('offline'));
+}
+
 function handleGuardarMovimientoProveedor(e) {
   e.preventDefault();
 
@@ -1927,64 +1998,180 @@ function handleGuardarMovimientoProveedor(e) {
   const pago = parseFloat(document.getElementById('provPago').value) || 0;
   const costo = parseFloat(document.getElementById('provCosto').value) || 0;
   const medio = document.getElementById('provMedio').value;
-
-  const ultimoSaldo = AppState.proveedor.length > 0 ? (AppState.proveedor[0].saldo || 0) : 0;
-  const nuevoSaldo = ultimoSaldo + costo - pago;
+  const notas = (document.getElementById('provNotas')?.value || '').trim();
 
   const nuevoMov = {
-    id: Date.now().toString().slice(-5),
+    id: 'PROV-' + Date.now().toString().slice(-6),
     fecha: fecha,
     concepto: concepto,
     medio_pago: medio,
     pago_a_proveedor: pago,
     costo_carne: costo,
-    saldo: nuevoSaldo,
-    notas: ''
+    saldo: 0,
+    notas: notas
   };
 
-  AppState.proveedor.unshift(nuevoMov);
+  AppState.proveedor.push(nuevoMov);
+  recalculateProveedorBalances();
   saveLocalData();
   renderProveedor();
-
-  // Sincronizar movimiento con Google Sheets vía POST
-  if (AppState.sheetsApiUrl) {
-    updateStatusBadge('syncing');
-    fetch(AppState.sheetsApiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'guardar_proveedor', movimiento: nuevoMov })
-    }).then(r => r.json()).then(() => updateStatusBadge('connected')).catch(() => updateStatusBadge('offline'));
-  }
+  syncProveedorConSheets();
 
   alert('Movimiento de proveedor registrado.');
   document.getElementById('proveedorForm').reset();
   initDateDisplays();
 }
 
+function saldarCuentaProveedor() {
+  const saldoActual = getProveedorCurrentSaldo();
+  if (Math.abs(saldoActual) < 0.01) {
+    alert('La cuenta corriente con Lucas ya se encuentra en $0 (Al día).');
+    return;
+  }
+
+  const hoy = new Date().toISOString().split('T')[0];
+  let pago = 0;
+  let costo = 0;
+  let concepto = '';
+  let notas = '';
+  let msgConfirm = '';
+
+  if (saldoActual > 0) {
+    pago = saldoActual;
+    concepto = 'Cancelación total de deuda (Saldo a $0)';
+    notas = `Pago de cancelación por ${formatMoney(saldoActual)}`;
+    msgConfirm = `Actualmente debés ${formatMoney(saldoActual)} a Lucas.\n\n¿Querés registrar un PAGO por ${formatMoney(saldoActual)} con fecha de hoy (${formatDateAR(hoy)}) para dejar la cuenta en $0?`;
+  } else {
+    const favor = Math.abs(saldoActual);
+    costo = favor;
+    concepto = 'Ajuste / Liquidación saldo a favor ($0)';
+    notas = `Liquidación de saldo a favor previo de ${formatMoney(favor)}`;
+    msgConfirm = `Actualmente tenés ${formatMoney(favor)} a tu favor con Lucas.\n\n¿Querés registrar un ajuste/liquidación de ${formatMoney(favor)} con fecha de hoy (${formatDateAR(hoy)}) para dejar la cuenta en $0?\n\n(Nota: también podés editar o eliminar movimientos históricos con el lápiz ✏️ si preferís corregir un error anterior).`;
+  }
+
+  if (!confirm(msgConfirm)) return;
+
+  const ajusteMov = {
+    id: 'SALDO0-' + Date.now().toString().slice(-6),
+    fecha: hoy,
+    concepto: concepto,
+    medio_pago: 'Ajuste',
+    pago_a_proveedor: pago,
+    costo_carne: costo,
+    saldo: 0,
+    notas: notas
+  };
+
+  AppState.proveedor.push(ajusteMov);
+  recalculateProveedorBalances();
+  saveLocalData();
+  renderProveedor();
+  syncProveedorConSheets();
+
+  alert('✅ Cuenta corriente con Lucas saldada a $0.');
+}
+
+window.openEditProvModal = function(movId) {
+  const mov = AppState.proveedor.find(m => String(m.id) === String(movId));
+  if (!mov) return;
+
+  document.getElementById('editProvId').value = mov.id;
+  document.getElementById('editProvFecha').value = mov.fecha || '';
+  document.getElementById('editProvConcepto').value = mov.concepto || '';
+  document.getElementById('editProvPago').value = mov.pago_a_proveedor || 0;
+  document.getElementById('editProvCosto').value = mov.costo_carne || 0;
+  document.getElementById('editProvMedio').value = mov.medio_pago || 'MercadoPago';
+  document.getElementById('editProvNotas').value = mov.notas || '';
+
+  document.getElementById('editProvModal').classList.add('active');
+};
+
+function handleSaveEditProveedor(e) {
+  e.preventDefault();
+  const id = document.getElementById('editProvId').value;
+  const mov = AppState.proveedor.find(m => String(m.id) === String(id));
+  if (!mov) return;
+
+  mov.fecha = document.getElementById('editProvFecha').value;
+  mov.concepto = document.getElementById('editProvConcepto').value.trim();
+  mov.pago_a_proveedor = parseFloat(document.getElementById('editProvPago').value) || 0;
+  mov.costo_carne = parseFloat(document.getElementById('editProvCosto').value) || 0;
+  mov.medio_pago = document.getElementById('editProvMedio').value;
+  mov.notas = document.getElementById('editProvNotas').value.trim();
+
+  recalculateProveedorBalances();
+  saveLocalData();
+  renderProveedor();
+  syncProveedorConSheets();
+
+  document.getElementById('editProvModal').classList.remove('active');
+  alert('✅ Movimiento corregido. Se recalcularon todos los saldos.');
+}
+
+window.deleteMovimientoProveedor = function(movId) {
+  const idx = AppState.proveedor.findIndex(m => String(m.id) === String(movId));
+  if (idx === -1) return;
+  const mov = AppState.proveedor[idx];
+
+  if (!confirm(`¿Eliminar el movimiento "${mov.concepto}" del ${formatDateAR(mov.fecha)}?\n\nSe recalcularán automáticamente todos los saldos posteriores.`)) {
+    return;
+  }
+
+  AppState.proveedor.splice(idx, 1);
+  recalculateProveedorBalances();
+  saveLocalData();
+  renderProveedor();
+  syncProveedorConSheets();
+
+  document.getElementById('editProvModal').classList.remove('active');
+};
+
+function handleDeleteProvFromModal() {
+  const id = document.getElementById('editProvId').value;
+  if (id) window.deleteMovimientoProveedor(id);
+}
+
 function renderProveedor() {
   const container = document.getElementById('proveedorList');
   const saldoBadge = document.getElementById('proveedorSaldoBadge');
+  const btnSaldar = document.getElementById('btnSaldarProveedor');
   if (!container) return;
 
-  const ultimoSaldo = AppState.proveedor.length > 0 ? (AppState.proveedor[0].saldo || 0) : 0;
+  const ultimoSaldo = getProveedorCurrentSaldo();
   if (saldoBadge) {
-    saldoBadge.textContent = `Saldo: ${formatMoney(Math.abs(ultimoSaldo))}`;
     if (ultimoSaldo > 0) {
       saldoBadge.className = 'badge badge-red';
-      saldoBadge.textContent += ' (Deuda carne)';
+      saldoBadge.textContent = `Saldo: ${formatMoney(ultimoSaldo)} (Deuda carne)`;
     } else if (ultimoSaldo < 0) {
       saldoBadge.className = 'badge badge-green';
-      saldoBadge.textContent += ' (A favor)';
+      saldoBadge.textContent = `Saldo: +${formatMoney(Math.abs(ultimoSaldo))} (A favor)`;
     } else {
       saldoBadge.className = 'badge badge-green';
       saldoBadge.textContent = 'Al día ($0)';
     }
   }
 
+  if (btnSaldar) {
+    btnSaldar.style.display = Math.abs(ultimoSaldo) < 0.01 ? 'none' : 'inline-flex';
+  }
+
   container.innerHTML = '';
-  AppState.proveedor.forEach(l => {
+  if (AppState.proveedor.length === 0) {
+    container.innerHTML = '<div style="color: var(--text-muted); padding: 12px; text-align: center;">No hay movimientos registrados con el proveedor.</div>';
+    return;
+  }
+
+  // Mostrar del más reciente al más antiguo manteniendo el saldo corrido cronológico exacto
+  const listNewestFirst = [...AppState.proveedor].reverse();
+
+  listNewestFirst.forEach(l => {
     const item = document.createElement('div');
     item.className = 'list-item';
+
+    const saldoColor = l.saldo > 0 ? 'var(--accent-rose)' : 'var(--accent-green)';
+    const saldoText = l.saldo === 0
+      ? '$ 0 (Al día)'
+      : (l.saldo > 0 ? `Debe ${formatMoney(l.saldo)}` : `+${formatMoney(Math.abs(l.saldo))} a favor`);
 
     item.innerHTML = `
       <div class="item-main">
@@ -1992,12 +2179,14 @@ function renderProveedor() {
         <div class="item-desc">${formatDateAR(l.fecha)} | ${l.medio_pago || 'MercadoPago'}</div>
         ${l.notas ? `<div style="font-size: 0.75rem; color: var(--text-muted);">${l.notas}</div>` : ''}
       </div>
-      <div class="item-actions" style="text-align: right; flex-direction: column; align-items: flex-end;">
+      <div class="item-actions" style="text-align: right; flex-direction: column; align-items: flex-end; gap: 4px;">
         <div style="font-size: 0.8rem; color: var(--text-muted);">
           Costo: ${formatMoney(l.costo_carne)} | Pago: ${formatMoney(l.pago_a_proveedor)}
         </div>
-        <div style="font-weight: 700; color: ${l.saldo > 0 ? 'var(--accent-rose)' : 'var(--accent-green)'}">
-          Saldo: ${formatMoney(l.saldo)}
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <span style="font-weight: 700; color: ${saldoColor}; font-size: 0.85rem;">${saldoText}</span>
+          <button type="button" class="btn-icon" onclick="openEditProvModal('${l.id}')" title="Editar / Corregir movimiento">✏️</button>
+          <button type="button" class="btn-icon" onclick="deleteMovimientoProveedor('${l.id}')" title="Eliminar movimiento" style="color: var(--accent-rose);">🗑️</button>
         </div>
       </div>
     `;
@@ -2568,12 +2757,18 @@ async function syncFromSheetsSilently() {
         AppState.pedidos = json.data.pedidos;
       }
       if (json.data.lucas && json.data.lucas.length > 0) {
-        AppState.proveedor = json.data.lucas.map(normalizeMovimientoLucas);
+        const cleanedLucas = json.data.lucas
+          .map(normalizeMovimientoLucas)
+          .filter(m => m.fecha || (m.concepto && m.concepto !== 'Movimiento') || m.pago_a_proveedor !== 0 || m.costo_carne !== 0);
+        if (cleanedLucas.length > 0) {
+          AppState.proveedor = cleanedLucas;
+        }
       }
       if (json.data.ofertas && json.data.ofertas.length > 0) {
         AppState.ofertas = json.data.ofertas;
       }
 
+      recalculateProveedorBalances();
       calculateClientBalances();
       saveLocalData();
       populateProductSelects();
