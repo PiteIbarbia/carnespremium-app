@@ -46,6 +46,12 @@
           <span style="font-size: 0.8rem; color: var(--text-muted);" id="currentDateDisplay"></span>
         </div>
 
+        <!-- BANNER PEDIDO EN PROCESO -->
+        <div id="posActiveOrderBanner" style="display: none; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 12px; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <span id="posActiveOrderText" style="font-size: 0.85rem; color: #93c5fd;"></span>
+          <button type="button" id="btnCancelActiveOrder" class="btn btn-sm btn-secondary" style="width: auto; padding: 4px 10px;">✕ Desvincular</button>
+        </div>
+
         <!-- ALERTA DE BILLETERA / SALDO A FAVOR DEL CLIENTE -->
         <div id="walletAlertBox" style="display: none;" class="wallet-credit-alert">
           <span id="walletAlertText"></span>
@@ -259,10 +265,10 @@
         </div>
         <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
           <input type="text" id="searchPedidoInput" class="form-control" style="flex: 2; min-width: 170px;" placeholder="🔍 Buscar por cliente, corte, teléfono o notas...">
-          <select id="filterPedidoEstado" class="form-control" style="flex: 1; min-width: 140px;">
-            <option value="todos">Todos los Estados</option>
+          <select id="filterPedidoEstado" class="form-control" style="flex: 1; min-width: 140px;" autocomplete="off">
             <option value="pendientes" selected>Pendientes / Por Entregar</option>
             <option value="entregados">Ya Entregados</option>
+            <option value="todos">Todos los Estados</option>
           </select>
         </div>
         <div id="pedidosList" class="item-list"></div>

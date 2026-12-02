@@ -32,6 +32,7 @@ const AppState = {
   ofertas: [],
   posCart: [],           // Cortes cargados en el ticket actual
   lastSavedTicket: null, // Último ticket guardado para imprimir o WhatsApp
+  activeOrderId: null,   // Pedido en curso siendo pesado/vendido en el POS
   sheetsApiUrl: getInitialApiUrl(),
   selectedClient: null,
   isSyncing: false,
@@ -214,6 +215,7 @@ async function loadInitialData() {
       saveLocalData();
     }
 
+    AppState.pedidos = (AppState.pedidos || []).map(normalizePedido);
     recalculateProveedorBalances();
     calculateClientBalances();
     populateProductSelects();
@@ -303,6 +305,28 @@ function normalizeMovimientoLucas(m) {
     costo_carne: costo,
     saldo: saldo,
     notas: m.notas || ''
+  };
+}
+
+function normalizePedido(p) {
+  const estadoRaw = (p.estado || 'Pendiente').toString().trim();
+  let estado = estadoRaw;
+  if (estadoRaw.toLowerCase() === 'entregado') estado = 'Entregado';
+  else if (estadoRaw.toLowerCase() === 'para armar') estado = 'Para Armar';
+  else if (estadoRaw.toLowerCase() === 'en reparto') estado = 'En Reparto';
+  else if (!estadoRaw || estadoRaw.toLowerCase() === 'pendiente') estado = 'Pendiente';
+
+  return {
+    id: String(p.id || ('PED-' + Date.now().toString().slice(-4))),
+    fecha_pedido: p.fecha_pedido ? String(p.fecha_pedido).split('T')[0] : '',
+    fecha_entrega: p.fecha_entrega ? String(p.fecha_entrega).split('T')[0] : '',
+    cliente: (p.cliente || '').toString().trim(),
+    corte: (p.corte || p.cortes_detalle || '').toString().trim(),
+    kg_estimados: Number(p.kg_estimados || p.kg_totales || 0),
+    precio_x_kg: Number(p.precio_x_kg || 0),
+    estado: estado,
+    notas: (p.notas || '').toString().trim(),
+    telefono: (p.telefono || '').toString().trim()
   };
 }
 
@@ -654,7 +678,19 @@ function setupEventListeners() {
   const searchPed = document.getElementById('searchPedidoInput');
   if (searchPed) searchPed.addEventListener('input', () => renderPedidos());
   const filterPed = document.getElementById('filterPedidoEstado');
-  if (filterPed) filterPed.addEventListener('change', () => renderPedidos());
+  if (filterPed) {
+    filterPed.value = 'pendientes';
+    filterPed.addEventListener('change', () => renderPedidos());
+  }
+
+  const btnCancelActiveOrder = document.getElementById('btnCancelActiveOrder');
+  if (btnCancelActiveOrder) {
+    btnCancelActiveOrder.addEventListener('click', () => {
+      AppState.activeOrderId = null;
+      const banner = document.getElementById('posActiveOrderBanner');
+      if (banner) banner.style.display = 'none';
+    });
+  }
 
   // Modal Editar Pedido
   const closeOrderEditBtn = document.getElementById('btnCloseOrderEditModal');
@@ -1037,19 +1073,31 @@ async function handleGuardarVenta(e) {
 
   AppState.lastSavedTicket = ticketData;
 
+  // Si esta venta proviene de un pedido ("Pesar y Vender"), marcarlo como Entregado
+  if (AppState.activeOrderId) {
+    const ped = AppState.pedidos.find(x => String(x.id) === String(AppState.activeOrderId));
+    if (ped) {
+      ped.estado = 'Entregado';
+      syncPedidosConSheets();
+    }
+    AppState.activeOrderId = null;
+    const banner = document.getElementById('posActiveOrderBanner');
+    if (banner) banner.style.display = 'none';
+  }
+
   // Actualizar saldos y guardar localmente
   calculateClientBalances();
   saveLocalData();
   renderDashboard();
   renderClientes();
+  renderPedidos();
 
   // Enviar a Google Sheets vía POST (Opción A)
   if (AppState.sheetsApiUrl) {
     updateStatusBadge('syncing');
     fetch(AppState.sheetsApiUrl, {
       method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'nuevo_ticket_multicorte', ticket: ticketData })
     }).then(() => updateStatusBadge('connected')).catch(() => updateStatusBadge('offline'));
   }
@@ -1204,6 +1252,19 @@ function renderTicketModal(ticketData = null) {
 // ====================================================================
 // 9. GESTIÓN DE PEDIDOS PROGRAMADOS / PREVENTA (SIN ANTICIPO)
 // ====================================================================
+function syncPedidosConSheets() {
+  if (!AppState.sheetsApiUrl) return;
+  updateStatusBadge('syncing');
+  fetch(AppState.sheetsApiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'sincronizar_pedidos', pedidos: AppState.pedidos })
+  })
+    .then(r => r.json())
+    .then(() => updateStatusBadge('connected'))
+    .catch(() => updateStatusBadge('offline'));
+}
+
 function handleGuardarPedido(e) {
   e.preventDefault();
 
@@ -1240,18 +1301,9 @@ function handleGuardarPedido(e) {
   AppState.pedidos.unshift(nuevoPedido);
   saveLocalData();
   renderPedidos();
+  syncPedidosConSheets();
 
-  // Sincronizar pedido con Google Sheets
-  if (AppState.sheetsApiUrl) {
-    fetch(AppState.sheetsApiUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'nuevo_pedido', pedido: nuevoPedido })
-    }).catch(console.error);
-  }
-
-  alert(`¡Pedido agendado para ${cliente} el ${fechaEntrega}!`);
+  alert(`¡Pedido agendado para ${cliente} el ${formatDateAR(fechaEntrega)}!`);
   document.getElementById('orderForm').reset();
   initDateDisplays();
 }
@@ -1260,19 +1312,33 @@ function renderPedidos() {
   const container = document.getElementById('pedidosList');
   const countBadge = document.getElementById('pedidosCountBadge');
   const frigoContainer = document.getElementById('frigoCutsContainer');
+  const filterSelect = document.getElementById('filterPedidoEstado');
   if (!container) return;
 
   const searchQuery = (document.getElementById('searchPedidoInput')?.value || '').toLowerCase().trim();
-  const estadoFilter = document.getElementById('filterPedidoEstado')?.value || 'pendientes';
+  const estadoFilter = filterSelect ? filterSelect.value : 'pendientes';
+
+  const isEntregado = (p) => ((p.estado || '').toString().trim().toLowerCase() === 'entregado');
 
   // Consolidado para frigorífico: siempre sobre los pedidos pendientes de entrega
-  const activeOrders = AppState.pedidos.filter(p => p.estado !== 'Entregado');
+  const activeOrders = AppState.pedidos.filter(p => !isEntregado(p));
+  const deliveredOrders = AppState.pedidos.filter(p => isEntregado(p));
+
+  if (filterSelect) {
+    const optPend = filterSelect.querySelector('option[value="pendientes"]');
+    const optEnt = filterSelect.querySelector('option[value="entregados"]');
+    const optTodos = filterSelect.querySelector('option[value="todos"]');
+    if (optPend) optPend.textContent = `Pendientes / Por Entregar (${activeOrders.length})`;
+    if (optEnt) optEnt.textContent = `Ya Entregados (${deliveredOrders.length})`;
+    if (optTodos) optTodos.textContent = `Todos los Estados (${AppState.pedidos.length})`;
+  }
+
   const cutsTally = {};
   let totalKilosFrigo = 0;
 
   activeOrders.forEach(p => {
-    cutsTally[p.corte] = (cutsTally[p.corte] || 0) + (p.kg_estimados || 0);
-    totalKilosFrigo += (p.kg_estimados || 0);
+    cutsTally[p.corte] = (cutsTally[p.corte] || 0) + (Number(p.kg_estimados) || 0);
+    totalKilosFrigo += (Number(p.kg_estimados) || 0);
   });
 
   if (frigoContainer) {
@@ -1288,9 +1354,9 @@ function renderPedidos() {
   // Filtrado de la lista de pedidos
   let filtered = AppState.pedidos;
   if (estadoFilter === 'pendientes') {
-    filtered = filtered.filter(p => p.estado !== 'Entregado');
+    filtered = activeOrders;
   } else if (estadoFilter === 'entregados') {
-    filtered = filtered.filter(p => p.estado === 'Entregado');
+    filtered = deliveredOrders;
   }
 
   if (searchQuery) {
@@ -1315,10 +1381,11 @@ function renderPedidos() {
     const item = document.createElement('div');
     item.className = 'list-item';
 
+    const entregado = isEntregado(p);
     let badgeClass = 'badge-yellow';
     if (p.estado === 'Para Armar') badgeClass = 'badge-blue';
     if (p.estado === 'En Reparto') badgeClass = 'badge-purple';
-    if (p.estado === 'Entregado') badgeClass = 'badge-green';
+    if (entregado) badgeClass = 'badge-green';
 
     item.innerHTML = `
       <div class="item-main">
@@ -1329,7 +1396,7 @@ function renderPedidos() {
         ${p.notas ? `<div style="font-size: 0.75rem; color: var(--accent-amber);">📝 ${p.notas}</div>` : ''}
       </div>
       <div class="item-actions">
-        ${p.estado !== 'Entregado' ? `
+        ${!entregado ? `
           <button class="btn btn-sm btn-primary" onclick="convertirPedidoAVenta('${p.id}')">
             ✅ Pesar y Vender
           </button>
@@ -1385,6 +1452,7 @@ function handleSaveOrderEdit(e) {
 
   saveLocalData();
   renderPedidos();
+  syncPedidosConSheets();
   document.getElementById('orderEditModal').classList.remove('active');
   alert(`¡Pedido de ${p.cliente} actualizado con éxito!`);
 }
@@ -1404,17 +1472,28 @@ window.deletePedido = function(orderId) {
     AppState.pedidos = AppState.pedidos.filter(x => String(x.id) !== String(orderId));
     saveLocalData();
     renderPedidos();
+    syncPedidosConSheets();
     alert('Pedido eliminado correctamente.');
   }
 };
 
 // Convertir pedido futuro en venta en POS
 window.convertirPedidoAVenta = function(pedidoId) {
-  const p = AppState.pedidos.find(x => x.id === pedidoId);
+  const p = AppState.pedidos.find(x => String(x.id) === String(pedidoId));
   if (!p) return;
+
+  AppState.activeOrderId = String(p.id);
 
   // Cambiar a pestaña Vender
   document.querySelector('.nav-item[data-tab="tab-pos"]').click();
+  populateProductSelects();
+
+  const banner = document.getElementById('posActiveOrderBanner');
+  const bannerText = document.getElementById('posActiveOrderText');
+  if (banner && bannerText) {
+    bannerText.innerHTML = `📦 Pesando pedido de <strong>${p.cliente}</strong> (${p.corte} ~${p.kg_estimados} Kg) — Al guardar la venta pasará a <strong>Entregado</strong>.`;
+    banner.style.display = 'flex';
+  }
 
   document.getElementById('posCliente').value = p.cliente;
   document.getElementById('posCorte').value = p.corte;
@@ -1428,15 +1507,11 @@ window.convertirPedidoAVenta = function(pedidoId) {
 
   document.getElementById('posCliente').dispatchEvent(new Event('input'));
   calculatePosTotals();
-
-  // Marcar pedido como Entregado
-  p.estado = 'Entregado';
-  saveLocalData();
-  renderPedidos();
+  document.getElementById('posKilos').focus();
 };
 
 function handleCopiarPedidoFrigorifico() {
-  const activeOrders = AppState.pedidos.filter(p => p.estado !== 'Entregado');
+  const activeOrders = AppState.pedidos.filter(p => ((p.estado || '').toString().trim().toLowerCase() !== 'entregado'));
   if (activeOrders.length === 0) {
     alert('No hay pedidos pendientes para encargar.');
     return;
@@ -2754,7 +2829,7 @@ async function syncFromSheetsSilently() {
         AppState.ventas = json.data.ventas.map(normalizeVenta);
       }
       if (json.data.pedidos && json.data.pedidos.length > 0) {
-        AppState.pedidos = json.data.pedidos;
+        AppState.pedidos = json.data.pedidos.map(normalizePedido);
       }
       if (json.data.lucas && json.data.lucas.length > 0) {
         const cleanedLucas = json.data.lucas

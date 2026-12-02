@@ -1,4 +1,4 @@
-const CACHE_NAME = 'carnes-premium-v3';
+const CACHE_NAME = 'carnes-premium-v4';
 const ASSETS = [
   './',
   './index.html',

@@ -92,7 +92,7 @@ function doGet(e) {
     // 4. PEDIDOS
     if (action === 'all' || action === 'pedidos') {
       const sheetPed = obtenerHoja(ss, ['PEDIDOS', 'Pedidos', 'Pedidos Programados']);
-      data.pedidos = leerHojaComoJSON(sheetPed);
+      data.pedidos = leerPedidosComoJSON(sheetPed);
     }
 
     // 5. PROVEEDOR (cta cte Lucas)
@@ -449,6 +449,41 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
+    // K. SINCRONIZAR LISTA COMPLETA DE PEDIDOS (ESTADOS, EDICIONES Y ENTREGAS)
+    if (action === 'sincronizar_pedidos') {
+      let sheetPedidos = obtenerHoja(ss, ['PEDIDOS', 'Pedidos', 'Pedidos Programados']);
+      if (!sheetPedidos) {
+        sheetPedidos = ss.insertSheet('PEDIDOS');
+        sheetPedidos.appendRow(['ID', 'FECHA_PEDIDO', 'FECHA_ENTREGA', 'CLIENTE', 'CORTE', 'KG_ESTIMADOS', 'ESTADO', 'NOTAS', 'TELEFONO']);
+      }
+
+      const lista = payload.pedidos || [];
+      const lastRow = sheetPedidos.getLastRow();
+      if (lastRow > 1) {
+        sheetPedidos.getRange(2, 1, lastRow - 1, Math.max(9, sheetPedidos.getLastColumn())).clearContent();
+      }
+
+      if (lista.length > 0) {
+        const rows = lista.map(function(p) {
+          return [
+            p.id || ('PED-' + Date.now().toString().slice(-4)),
+            p.fecha_pedido ? String(p.fecha_pedido).split('T')[0] : '',
+            p.fecha_entrega ? String(p.fecha_entrega).split('T')[0] : '',
+            p.cliente || '',
+            p.corte || p.cortes_detalle || '',
+            Number(p.kg_estimados || p.kg_totales) || 0,
+            p.estado || 'Pendiente',
+            p.notas || '',
+            p.telefono || ''
+          ];
+        });
+        sheetPedidos.getRange(2, 1, rows.length, 9).setValues(rows);
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({ status: 'success', message: 'Pedidos sincronizados (' + lista.length + ')' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: 'Acción no reconocida' }))
       .setMimeType(ContentService.MimeType.JSON);
 
@@ -636,6 +671,55 @@ function leerLucasComoJSON(sheet) {
       costo_carne: costo,
       saldo: saldo,
       notas: String(obj.notas || row[6] || '')
+    });
+  }
+  return list;
+}
+
+/**
+ * Lectura y normalización para PEDIDOS
+ */
+function leerPedidosComoJSON(sheet) {
+  if (!sheet) return [];
+  const rows = sheet.getDataRange().getValues();
+  if (rows.length < 2) return [];
+
+  const headers = rows[0].map(h => String(h).trim().toLowerCase().replace(/[\s\/\-\.]+/g, '_'));
+  const list = [];
+
+  for (let i = 1; i < rows.length; i++) {
+    const row = rows[i];
+    if (row.every(cell => cell === '')) continue;
+
+    let obj = {};
+    for (let j = 0; j < headers.length; j++) {
+      obj[headers[j]] = row[j];
+    }
+
+    let fechaPedido = '';
+    if (obj.fecha_pedido instanceof Date) {
+      fechaPedido = Utilities.formatDate(obj.fecha_pedido, "GMT-3", "yyyy-MM-dd");
+    } else if (obj.fecha_pedido) {
+      fechaPedido = String(obj.fecha_pedido).split('T')[0];
+    }
+
+    let fechaEntrega = '';
+    if (obj.fecha_entrega instanceof Date) {
+      fechaEntrega = Utilities.formatDate(obj.fecha_entrega, "GMT-3", "yyyy-MM-dd");
+    } else if (obj.fecha_entrega) {
+      fechaEntrega = String(obj.fecha_entrega).split('T')[0];
+    }
+
+    list.push({
+      id: String(obj.id || ('PED-' + i)),
+      fecha_pedido: fechaPedido,
+      fecha_entrega: fechaEntrega,
+      cliente: String(obj.cliente || '').trim(),
+      corte: String(obj.corte || obj.cortes_detalle || '').trim(),
+      kg_estimados: Number(obj.kg_estimados || obj.kg_totales || 0),
+      estado: String(obj.estado || 'Pendiente').trim(),
+      notas: String(obj.notas || ''),
+      telefono: String(obj.telefono || '')
     });
   }
   return list;

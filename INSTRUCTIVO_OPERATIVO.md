@@ -55,18 +55,18 @@
 ## ETAPA 3: LLEGA LA CARNE, PESAJE REAL Y PREPARACIÓN
 *La carne llega del frigorífico y preparas los paquetes para cada cliente.*
 
-1. Entra a la pestaña **`📅 Pedidos`**.
+1. Entra a la pestaña **`📅 Pedidos`** (por defecto muestra los **"Pendientes / Por Entregar"**).
 2. Busca el pedido del cliente en la lista (puedes buscarlo por nombre en el buscador superior).
-3. Presiona el botón verde **`⚡ Convertir a Venta`**.
-   * La app te lleva automáticamente a la pestaña **`📝 Vender`** con el cliente y el corte ya precargados.
+3. Presiona el botón verde **`✅ Pesar y Vender`**.
+   * La app te lleva automáticamente a la pestaña **`📝 Vender`** con el cliente, el corte y los kilos estimados ya precargados, y muestra un cartel azul arriba indicando qué pedido estás pesando.
 4. **Poner en la balanza:** Mira el peso real del corte (la carne nunca pesa exacto lo estimado; si pidió 2 kg y la pieza pesa `2.180 kg`, escribe `2.180`).
-5. Presiona **`➕ Agregar al Ticket`**.
+5. Presiona **`➕ Agregar Este Corte al Ticket`**.
 6. **¿El cliente compró más de un corte? (Carrito Multi-Corte):**
    * Elige el segundo corte en el desplegable.
    * Pon los kilos reales de la balanza.
-   * Vuelve a presionar **`➕ Agregar al Ticket`**.
+   * Vuelve a presionar **`➕ Agregar Este Corte al Ticket`**.
    * Puedes agregar 3, 4 o todos los cortes que quieras en el mismo ticket.
-7. **Descuentos o Promociones Especiales:** Si hay una promo activa (ej: descuento por llevar +5 Kg o atención a cliente frecuente), pon el monto en **"Descuento Especial ($)"** y escribe el motivo.
+7. **Descuentos o Promociones Especiales:** Si hay una promo activa (ej: descuento por llevar +5 Kg o atención a cliente frecuente), pon el monto en **"Descuento Especial / Oferta ($)"** y escribe el motivo.
 
 ---
 
@@ -76,22 +76,23 @@
 1. En la misma pantalla **`📝 Vender`**, baja hasta la sección de pago:
 2. **Crédito de Billetera previo:** Si el cliente tenía saldo a su favor de una compra anterior, aparecerá un recuadro verde avisándote:
    * *Ejemplo:* `🟢 Annette tiene $3.000 a favor en su billetera.`
-   * Al tocar el botón **`🟢 Usar Crédito`**, la app deduce automáticamente ese dinero del total a cobrar.
+   * Al tocar el botón **`Aplicar Saldo`**, la app deduce automáticamente ese dinero del total a cobrar.
 3. **Medio de Pago:**
    * **MercadoPago**
    * **Efectivo**
    * **Transferencia**
    * **Mixto:** Si paga una parte en efectivo y otra por transferencia, selecciona *Mixto* y anota cuánto entra en cada vía.
-4. **Monto Recibido ($):**
-   * **Pagó exacto:** Deja el valor igual al total. La app te marcará `✅ Pagó monto exacto`.
+4. **Monto Total Cobrado ($):**
+   * **Pagó exacto:** Deja el valor igual al total (o vacío si pagó justo). La app te marcará `✅ Pagó monto exacto`.
    * **Pagó de menos (Queda debiendo):** Si el total era `$45.000` y te pagó `$40.000`, anota `40000`. La app marcará en rojo: `🔴 Saldo adeudado por cliente: Debe $5.000` (saldo positivo en cuenta corriente).
    * **Pagó de más o billete redondo (Saldo a su favor):** Si el total era `$48.200` y te dio `$50.000`, anota `50000`. La app marcará en verde: `🟢 Saldo a favor del cliente: +$1.800` (saldo negativo en cuenta corriente).
-5. Presiona **`💾 Guardar Venta`**.
+5. Presiona **`💾 Guardar Ticket Completo`**.
+   * **Pase automático a Entregado:** Si la venta vino de **`✅ Pesar y Vender`**, al guardar el ticket el pedido pasa automáticamente a estado **"Entregado"** y desaparece de la lista *"Pendientes / Por Entregar"* (puedes consultarlo cuando quieras cambiando el filtro a *"Ya Entregados"*).
 6. Se abrirá automáticamente la ventana del **Ticket Digital**.
 7. Presiona **`📲 Ticket x WhatsApp`**:
    * Se abre el WhatsApp del cliente con el mensaje oficial detallado: cortes, kilos, precios por kilo, subtotal, descuentos, total, medio de pago, monto recibido y el estado exacto de su saldo.
    * Solo le das a "Enviar".
-8. Vuelve a la pestaña **`📅 Pedidos`** y en el pedido toca el lapicito `✏️` para cambiar el estado a **"Entregado"**.
+8. *(Opcional)* Si entregaste un pedido sin usar el botón de cobro o querés cambiar su estado manualmente, en **`📅 Pedidos`** tocá el lapicito `✏️` y cambiá el estado a **"Entregado"** (al guardar desaparecerá de *"Pendientes / Por Entregar"* y pasará a *"Ya Entregados"*).
 
 ---
 
@@ -100,8 +101,8 @@
 
 1. Entra directo a la pestaña **`📝 Vender`**.
 2. Escribe o selecciona el nombre del cliente (si es nuevo, puedes agregarlo en el momento).
-3. Elige corte, pon los kilos de la balanza y presiona **`➕ Agregar al Ticket`**.
-4. Elige medio de pago, anota el monto recibido y presiona **`💾 Guardar Venta`**.
+3. Elige corte, pon los kilos de la balanza y presiona **`➕ Agregar Este Corte al Ticket`**.
+4. Elige medio de pago, anota el monto recibido y presiona **`💾 Guardar Ticket Completo`**.
 5. Emite el ticket por WhatsApp en menos de 20 segundos.
 
 ---
@@ -192,10 +193,10 @@ La aplicación y tu planilla de Google Sheets funcionan de manera **bidirecciona
 |---|---|---|
 | Cliente pide carne para el fin de semana | `📅 Pedidos` | Cargar en formulario de Preventa |
 | Hay que encargar la carne de la semana | `📅 Pedidos` | Tocar "Copiar Lista WhatsApp" y enviar a Lucas |
-| Llega la carne y se arma el pedido | `📅 Pedidos` | Tocar "Convertir a Venta" |
-| Se pesa la carne en la balanza | `📝 Vender` | Ingresar peso real exacto y "Agregar al Ticket" |
+| Llega la carne y se arma el pedido | `📅 Pedidos` | Tocar **`✅ Pesar y Vender`** |
+| Se pesa la carne en la balanza | `📝 Vender` | Ingresar peso real exacto y **`➕ Agregar Este Corte al Ticket`** |
 | Cliente lleva más de un corte | `📝 Vender` | Agregar el 2do o 3er corte al mismo ticket |
-| Se cobra y entrega el pedido | `📝 Vender` | Elegir medio de pago, registrar cuánto pagó y "Guardar Venta" |
+| Se cobra y entrega el pedido | `📝 Vender` | Elegir medio de pago, registrar cuánto pagó y **`💾 Guardar Ticket Completo`** |
 | Entregar comprobante digital | Ticket Modal | Tocar "Ticket x WhatsApp" |
 | Cliente consulta su saldo de cuenta corriente | `👥 Clientes` | Buscar por nombre: si está en rojo **Debe**, si está en verde **Tiene a favor** |
 | Se le paga carne a Lucas | `⚙️ Ajustes` | Cargar pago en "Cuenta Corriente Proveedor" |
