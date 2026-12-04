@@ -1,0 +1,1638 @@
+{
+  "status": "success",
+  "data": {
+    "productos": [
+      {
+        "id": "1",
+        "corte": "Bife Ch",
+        "costo_kg": 20000,
+        "precio_kg": 22000,
+        "ganancia_kg": 2000,
+        "notas": ""
+      },
+      {
+        "id": "2",
+        "corte": "Bife Ch Fraccionado",
+        "costo_kg": 20000,
+        "precio_kg": 24000,
+        "ganancia_kg": 4000,
+        "notas": ""
+      },
+      {
+        "id": "3",
+        "corte": "Colita de Cuadril",
+        "costo_kg": 21000,
+        "precio_kg": 23000,
+        "ganancia_kg": 2000,
+        "notas": ""
+      },
+      {
+        "id": "4",
+        "corte": "Lomo",
+        "costo_kg": 27000,
+        "precio_kg": 29000,
+        "ganancia_kg": 2000,
+        "notas": ""
+      },
+      {
+        "id": "5",
+        "corte": "Nalga Feteada",
+        "costo_kg": 19000,
+        "precio_kg": 22000,
+        "ganancia_kg": 3000,
+        "notas": ""
+      },
+      {
+        "id": "6",
+        "corte": "Nalga sin Tapa",
+        "costo_kg": 17500,
+        "precio_kg": 19500,
+        "ganancia_kg": 2000,
+        "notas": ""
+      },
+      {
+        "id": "7",
+        "corte": "Peceto",
+        "costo_kg": 19000,
+        "precio_kg": 21000,
+        "ganancia_kg": 2000,
+        "notas": ""
+      },
+      {
+        "id": "8",
+        "corte": "Peceto Feteado",
+        "costo_kg": 19000,
+        "precio_kg": 22000,
+        "ganancia_kg": 3000,
+        "notas": ""
+      },
+      {
+        "id": "9",
+        "corte": "Picada especial",
+        "costo_kg": 14000,
+        "precio_kg": 16000,
+        "ganancia_kg": 2000,
+        "notas": ""
+      },
+      {
+        "id": "10",
+        "corte": "Picaña",
+        "costo_kg": 19000,
+        "precio_kg": 23000,
+        "ganancia_kg": 4000,
+        "notas": ""
+      },
+      {
+        "id": "11",
+        "corte": "Vacio",
+        "costo_kg": 17000,
+        "precio_kg": 20000,
+        "ganancia_kg": 3000,
+        "notas": ""
+      },
+      {
+        "id": "12",
+        "corte": "Vacio Fraccionado",
+        "costo_kg": 17000,
+        "precio_kg": 22000,
+        "ganancia_kg": 5000,
+        "notas": ""
+      },
+      {
+        "id": "13",
+        "corte": "Ojo de Bife",
+        "costo_kg": 0,
+        "precio_kg": 29000,
+        "ganancia_kg": 29000,
+        "notas": ""
+      },
+      {
+        "id": "14",
+        "corte": "Chorizo",
+        "costo_kg": 7500,
+        "precio_kg": 9000,
+        "ganancia_kg": 1500,
+        "notas": ""
+      }
+    ],
+    "clientes": [
+      {
+        "id": "1",
+        "nombre": "Adela Igarzabal",
+        "telefono": "54 911-3261-4129",
+        "telefono_whatsapp": "5491132614129",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "2",
+        "nombre": "Ale Silveyra",
+        "telefono": "54 911-5720-1983",
+        "telefono_whatsapp": "5491157201983",
+        "domicilio": "Victoria Ocampo 738, Beccar",
+        "notas": "Coordinar con Silvina"
+      },
+      {
+        "id": "3",
+        "nombre": "Ana del Pino",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "4",
+        "nombre": "Annette",
+        "telefono": "54 911-6227-8629",
+        "telefono_whatsapp": "5491162278629",
+        "domicilio": "Suipacha 2365, Beccar",
+        "notas": ""
+      },
+      {
+        "id": "5",
+        "nombre": "Bettina Helvadjian",
+        "telefono": "54 911-4889-5676",
+        "telefono_whatsapp": "5491148895676",
+        "domicilio": "Diagonal Tucumán 671, Martinez",
+        "notas": ""
+      },
+      {
+        "id": "6",
+        "nombre": "Carlos Rivero",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "7",
+        "nombre": "Carola Alfonzo",
+        "telefono": "54 911-6369-0104",
+        "telefono_whatsapp": "5491163690104",
+        "domicilio": "",
+        "notas": "Máma Fran Rodillo"
+      },
+      {
+        "id": "8",
+        "nombre": "Cristina Igarzabal",
+        "telefono": "54 911-3245-6070",
+        "telefono_whatsapp": "5491132456070",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "9",
+        "nombre": "Delia",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "10",
+        "nombre": "Diego",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "11",
+        "nombre": "Diego Gonzalez Bonorino",
+        "telefono": "54 911-4041-3480",
+        "telefono_whatsapp": "5491140413480",
+        "domicilio": "Nicolás Avellaneda 2262, San Isidro",
+        "notas": ""
+      },
+      {
+        "id": "12",
+        "nombre": "Ezequiel",
+        "telefono": "54 911-6589-4002",
+        "telefono_whatsapp": "5491165894002",
+        "domicilio": "Barrio Sunny, Tigre",
+        "notas": "Lote 24"
+      },
+      {
+        "id": "13",
+        "nombre": "Fran Rodillo",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "14",
+        "nombre": "Gaston",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "15",
+        "nombre": "Gaston Uzin",
+        "telefono": "54 911-3245-7669",
+        "telefono_whatsapp": "5491132457669",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "16",
+        "nombre": "Inés Igarzabal",
+        "telefono": "54 911-6494-8444",
+        "telefono_whatsapp": "5491164948444",
+        "domicilio": "Jacinto Diaz 2080, San Isidro",
+        "notas": ""
+      },
+      {
+        "id": "17",
+        "nombre": "Isabel Lopez Lacarrere",
+        "telefono": "54 911-4444-7034",
+        "telefono_whatsapp": "5491144447034",
+        "domicilio": "Barrio Sunny, Tigre",
+        "notas": "Lote 49"
+      },
+      {
+        "id": "18",
+        "nombre": "Jaime Lorenzo",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "19",
+        "nombre": "Jime Gonzalez Mathys",
+        "telefono": "54 911-3090-2166",
+        "telefono_whatsapp": "5491130902166",
+        "domicilio": "Rosario de Santa Fe 649, Beccar",
+        "notas": ""
+      },
+      {
+        "id": "20",
+        "nombre": "Joaquin Reichart",
+        "telefono": "56 9 9851-6389",
+        "telefono_whatsapp": "56998516389",
+        "domicilio": "Bolivar 290, Beccar",
+        "notas": "Casa de los padres"
+      },
+      {
+        "id": "21",
+        "nombre": "Juan Sw",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "22",
+        "nombre": "Juanito",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "23",
+        "nombre": "JuanMa",
+        "telefono": "54 911-3209-0844",
+        "telefono_whatsapp": "5491132090844",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "24",
+        "nombre": "Laura Guidi",
+        "telefono": "54 911-3930-7437",
+        "telefono_whatsapp": "5491139307437",
+        "domicilio": "J. F. Kennedy, Victoria",
+        "notas": "Costurera/Limpieza"
+      },
+      {
+        "id": "25",
+        "nombre": "Laura Igarzabal",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "26",
+        "nombre": "Lourdes",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "27",
+        "nombre": "Maria Eizayaga",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "28",
+        "nombre": "Mariano",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "29",
+        "nombre": "Matias de Blasi",
+        "telefono": "54 911-6299-2667",
+        "telefono_whatsapp": "5491162992667",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "30",
+        "nombre": "Matias Sonzini",
+        "telefono": "54 911-3593-2039",
+        "telefono_whatsapp": "5491135932039",
+        "domicilio": "Ohiggins 450, San Isidro",
+        "notas": "1A"
+      },
+      {
+        "id": "31",
+        "nombre": "Matias Ureta",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "32",
+        "nombre": "Muncha",
+        "telefono": "54 911-4416-8375",
+        "telefono_whatsapp": "5491144168375",
+        "domicilio": "Murature 732, San Isidro",
+        "notas": "Mamá de Naco y Juan Ortega"
+      },
+      {
+        "id": "33",
+        "nombre": "Pato O'Reilly",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "34",
+        "nombre": "Patricio Cabrini",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "35",
+        "nombre": "Peter",
+        "telefono": "54 911-5452-4573",
+        "telefono_whatsapp": "5491154524573",
+        "domicilio": "Vicente Fidel López 388, Martinez",
+        "notas": "2A"
+      },
+      {
+        "id": "36",
+        "nombre": "Rochi Melazza",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "37",
+        "nombre": "Rodolfo Melazza",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "38",
+        "nombre": "Santi Breide",
+        "telefono": "54 911-3904-5214",
+        "telefono_whatsapp": "5491139045214",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "39",
+        "nombre": "Sonia Haddad",
+        "telefono": "507 6354-0567",
+        "telefono_whatsapp": "50763540567",
+        "domicilio": "Monseñor Alberti 474, San Isidro",
+        "notas": "3A"
+      },
+      {
+        "id": "40",
+        "nombre": "Tomas Koch",
+        "telefono": "54 911-3004-1596",
+        "telefono_whatsapp": "5491130041596",
+        "domicilio": "Comandante Luis Piedrabuena 3311, Victoria",
+        "notas": ""
+      },
+      {
+        "id": "41",
+        "nombre": "Tomi Rivero",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "42",
+        "nombre": "Tomi Suarez",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "43",
+        "nombre": "Ezequiel Cardoni",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "44",
+        "nombre": "Nacho Gabancho",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "45",
+        "nombre": "Amapro Nogueira",
+        "telefono": "54 911-6959-1241",
+        "telefono_whatsapp": "5491169591241",
+        "domicilio": "Juan Jose Diaz 1068, San Isidro",
+        "notas": "Casa 1"
+      },
+      {
+        "id": "46",
+        "nombre": "Fernadno Zambra",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "47",
+        "nombre": "Sole Ezcurra",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "48",
+        "nombre": "Santi Perrota",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "49",
+        "nombre": "Agustin Reichart",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "50",
+        "nombre": "María Aramburu Igarzabal",
+        "telefono": "54 911-6208-0177",
+        "telefono_whatsapp": "5491162080177",
+        "domicilio": "Pacheco Golf",
+        "notas": "Lote 77"
+      },
+      {
+        "id": "51",
+        "nombre": "Marcos Bruno",
+        "telefono": "54 911-3676-9054",
+        "telefono_whatsapp": "5491136769054",
+        "domicilio": "Santa Catalina 6105, en victoria",
+        "notas": "Barrio Cerrado Greenlands Lote 5"
+      },
+      {
+        "id": "52",
+        "nombre": "Jorge Galache",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "53",
+        "nombre": "Santiago Reichart",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "54",
+        "nombre": "Francisco Vazquez (Pela)",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "",
+        "notas": ""
+      },
+      {
+        "id": "55",
+        "nombre": "Lucia Fernandez",
+        "telefono": "",
+        "telefono_whatsapp": "",
+        "domicilio": "Santa Catalina 6105, en victoria",
+        "notas": "Lote 71"
+      },
+      {
+        "id": "56",
+        "nombre": "Inés Grau",
+        "telefono": "54 911-3309-0784",
+        "telefono_whatsapp": "5491133090784",
+        "domicilio": "",
+        "notas": ""
+      }
+    ],
+    "ventas": [
+      {
+        "id": "TCK-644862",
+        "id_ticket": "TCK-644862",
+        "fecha": "2026-12-02",
+        "mes": "Diciembre",
+        "cliente": "Laura Igarzabal",
+        "corte": "Picaña",
+        "kg_vendidos": 1.35,
+        "costo_x_kg": 19000,
+        "costo_total": 25650,
+        "precio_x_kg": 23000,
+        "subtotal_venta": 31050.000000000004,
+        "descuento_ticket": 0,
+        "total_ticket": 31050.000000000004,
+        "total_venta": 31050.000000000004,
+        "ganancia_neta": 5400.000000000004,
+        "etapa_margen": "100% Directa",
+        "medio_pago": "MercadoPago",
+        "cobro_efectivo": 0,
+        "cobro_digital": 31050,
+        "monto_recibido": 31050,
+        "saldo_cliente": 3.637978807091713e-12,
+        "estado_pago": "Pagó",
+        "observaciones": ""
+      },
+      {
+        "id": "TCK-034417",
+        "id_ticket": "TCK-034417",
+        "fecha": "2026-12-02",
+        "mes": "Diciembre",
+        "cliente": "Carola Alfonzo",
+        "corte": "Nalga Feteada",
+        "kg_vendidos": 1.16,
+        "costo_x_kg": 19000,
+        "costo_total": 22040,
+        "precio_x_kg": 22000,
+        "subtotal_venta": 25520,
+        "descuento_ticket": 0,
+        "total_ticket": 81400,
+        "total_venta": 81400,
+        "ganancia_neta": 3480,
+        "etapa_margen": "100% Directa",
+        "medio_pago": "MercadoPago",
+        "cobro_efectivo": 0,
+        "cobro_digital": 81400,
+        "monto_recibido": 81400,
+        "saldo_cliente": 0,
+        "estado_pago": "Pagó",
+        "observaciones": ""
+      },
+      {
+        "id": "TCK-034417",
+        "id_ticket": "TCK-034417",
+        "fecha": "2026-12-02",
+        "mes": "Diciembre",
+        "cliente": "Carola Alfonzo",
+        "corte": "Bife Ch",
+        "kg_vendidos": 2.54,
+        "costo_x_kg": 20000,
+        "costo_total": 50800,
+        "precio_x_kg": 22000,
+        "subtotal_venta": 55880,
+        "descuento_ticket": 0,
+        "total_ticket": 81400,
+        "total_venta": 81400,
+        "ganancia_neta": 5080,
+        "etapa_margen": "100% Directa",
+        "medio_pago": "MercadoPago",
+        "cobro_efectivo": 0,
+        "cobro_digital": 81400,
+        "monto_recibido": 81400,
+        "saldo_cliente": 0,
+        "estado_pago": "Pagó",
+        "observaciones": ""
+      },
+      {
+        "id": "TCK-298723",
+        "id_ticket": "TCK-298723",
+        "fecha": "2026-12-02",
+        "mes": "Diciembre",
+        "cliente": "Jime Gonzalez Mathys",
+        "corte": "Lomo",
+        "kg_vendidos": 1.23,
+        "costo_x_kg": 27000,
+        "costo_total": 33210,
+        "precio_x_kg": 29000,
+        "subtotal_venta": 35670,
+        "descuento_ticket": 0,
+        "total_ticket": 65370,
+        "total_venta": 65370,
+        "ganancia_neta": 2460,
+        "etapa_margen": "100% Directa",
+        "medio_pago": "MercadoPago",
+        "cobro_efectivo": 0,
+        "cobro_digital": 65370,
+        "monto_recibido": 65370,
+        "saldo_cliente": 0,
+        "estado_pago": "Pagó",
+        "observaciones": ""
+      },
+      {
+        "id": "TCK-298723",
+        "id_ticket": "TCK-298723",
+        "fecha": "2026-12-02",
+        "mes": "Diciembre",
+        "cliente": "Jime Gonzalez Mathys",
+        "corte": "Peceto Feteado",
+        "kg_vendidos": 1.35,
+        "costo_x_kg": 19000,
+        "costo_total": 25650,
+        "precio_x_kg": 22000,
+        "subtotal_venta": 29700.000000000004,
+        "descuento_ticket": 0,
+        "total_ticket": 65370,
+        "total_venta": 65370,
+        "ganancia_neta": 4050.0000000000036,
+        "etapa_margen": "100% Directa",
+        "medio_pago": "MercadoPago",
+        "cobro_efectivo": 0,
+        "cobro_digital": 65370,
+        "monto_recibido": 65370,
+        "saldo_cliente": 0,
+        "estado_pago": "Pagó",
+        "observaciones": ""
+      },
+      {
+        "id": "TCK-390957",
+        "id_ticket": "TCK-390957",
+        "fecha": "2026-12-02",
+        "mes": "Diciembre",
+        "cliente": "Tomi Suarez",
+        "corte": "Vacio",
+        "kg_vendidos": 3.195,
+        "costo_x_kg": 17000,
+        "costo_total": 54315,
+        "precio_x_kg": 20000,
+        "subtotal_venta": 63900,
+        "descuento_ticket": 0,
+        "total_ticket": 89545,
+        "total_venta": 89545,
+        "ganancia_neta": 9585,
+        "etapa_margen": "100% Directa",
+        "medio_pago": "MercadoPago",
+        "cobro_efectivo": 0,
+        "cobro_digital": 89545,
+        "monto_recibido": 89545,
+        "saldo_cliente": 0,
+        "estado_pago": "Pagó",
+        "observaciones": ""
+      },
+      {
+        "id": "TCK-390957",
+        "id_ticket": "TCK-390957",
+        "fecha": "2026-12-02",
+        "mes": "Diciembre",
+        "cliente": "Tomi Suarez",
+        "corte": "Colita de Cuadril",
+        "kg_vendidos": 1.115,
+        "costo_x_kg": 21000,
+        "costo_total": 23415,
+        "precio_x_kg": 23000,
+        "subtotal_venta": 25645,
+        "descuento_ticket": 0,
+        "total_ticket": 89545,
+        "total_venta": 89545,
+        "ganancia_neta": 2230,
+        "etapa_margen": "100% Directa",
+        "medio_pago": "MercadoPago",
+        "cobro_efectivo": 0,
+        "cobro_digital": 89545,
+        "monto_recibido": 89545,
+        "saldo_cliente": 0,
+        "estado_pago": "Pagó",
+        "observaciones": ""
+      }
+    ],
+    "pedidos": [
+      {
+        "id": "PED-8823",
+        "fecha_pedido": "2026-11-30T03:00:00.000Z",
+        "fecha_entrega": "2026-12-04T03:00:00.000Z",
+        "cliente": "Carola Alfonzo",
+        "corte": "Bife Ch",
+        "kg_estimados": 2,
+        "estado": "Pendiente",
+        "notas": "",
+        "telefono": "54 911-6369-0104"
+      },
+      {
+        "id": "PED-2126",
+        "fecha_pedido": "2026-12-01T03:00:00.000Z",
+        "fecha_entrega": "2026-12-04T03:00:00.000Z",
+        "cliente": "Jime Gonzalez Mathys",
+        "corte": "Lomo",
+        "kg_estimados": 1.5,
+        "estado": "Pendiente",
+        "notas": "",
+        "telefono": "54 911-3090-2166"
+      },
+      {
+        "id": "PED-4907",
+        "fecha_pedido": "2026-12-01T03:00:00.000Z",
+        "fecha_entrega": "2026-12-04T03:00:00.000Z",
+        "cliente": "Jime Gonzalez Mathys",
+        "corte": "Peceto Feteado",
+        "kg_estimados": 1,
+        "estado": "Pendiente",
+        "notas": "",
+        "telefono": "54 911-3090-2166"
+      },
+      {
+        "id": "PED-9582",
+        "fecha_pedido": "2026-12-01T03:00:00.000Z",
+        "fecha_entrega": "2026-12-04T03:00:00.000Z",
+        "cliente": "Tomi Suarez",
+        "corte": "Colita de Cuadril",
+        "kg_estimados": 1,
+        "estado": "Pendiente",
+        "notas": "",
+        "telefono": ""
+      },
+      {
+        "id": "PED-4853",
+        "fecha_pedido": "2026-12-01T03:00:00.000Z",
+        "fecha_entrega": "2026-12-04T03:00:00.000Z",
+        "cliente": "Tomi Suarez",
+        "corte": "Vacio",
+        "kg_estimados": 4,
+        "estado": "Pendiente",
+        "notas": "",
+        "telefono": ""
+      },
+      {
+        "id": "PED-5387",
+        "fecha_pedido": "2026-12-01T03:00:00.000Z",
+        "fecha_entrega": "2026-12-04T03:00:00.000Z",
+        "cliente": "Carola Alfonzo",
+        "corte": "Nalga Feteada",
+        "kg_estimados": 1,
+        "estado": "Pendiente",
+        "notas": "",
+        "telefono": "54 911-6369-0104"
+      },
+      {
+        "id": "PED-0637",
+        "fecha_pedido": "2026-12-02T03:00:00.000Z",
+        "fecha_entrega": "2026-12-04T03:00:00.000Z",
+        "cliente": "Laura Igarzabal",
+        "corte": "Picaña",
+        "kg_estimados": 1.3,
+        "estado": "Pendiente",
+        "notas": "",
+        "telefono": ""
+      }
+    ],
+    "lucas": [
+      {
+        "id": "1",
+        "fecha": "2026-06-27",
+        "concepto": "Mercaderia semana",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 550000,
+        "costo_carne": 654600,
+        "saldo": 104600,
+        "notas": "ok"
+      },
+      {
+        "id": "2",
+        "fecha": "2026-06-27",
+        "concepto": "JuanMa costo carne",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 25300.000000000004,
+        "costo_carne": 0,
+        "saldo": 79300,
+        "notas": ""
+      },
+      {
+        "id": "3",
+        "fecha": "2026-06-30",
+        "concepto": "Mercaderia semana",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 294600,
+        "costo_carne": 376200,
+        "saldo": 160900,
+        "notas": "2219500"
+      },
+      {
+        "id": "4",
+        "fecha": "2026-07-01",
+        "concepto": "Pagó Carola directo",
+        "medio_pago": "MercadoPago ",
+        "pago_a_proveedor": 23000,
+        "costo_carne": 0,
+        "saldo": 137900,
+        "notas": ""
+      },
+      {
+        "id": "5",
+        "fecha": "2026-07-01",
+        "concepto": "Deuda semana pasada",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 79300,
+        "costo_carne": 0,
+        "saldo": 58600,
+        "notas": ""
+      },
+      {
+        "id": "6",
+        "fecha": "2026-07-02",
+        "concepto": "Priemeros días de julio",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 122300,
+        "costo_carne": 108400,
+        "saldo": 44700,
+        "notas": ""
+      },
+      {
+        "id": "7",
+        "fecha": "2026-07-02",
+        "concepto": "Mercaderia semana",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 44700,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "8",
+        "fecha": "2026-07-11",
+        "concepto": "Mercaderia semana",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 1023800,
+        "costo_carne": 1016200,
+        "saldo": -7600,
+        "notas": ""
+      },
+      {
+        "id": "9",
+        "fecha": "2026-07-18",
+        "concepto": "Mercaderia semana",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 397300,
+        "costo_carne": 628395,
+        "saldo": 223495,
+        "notas": ""
+      },
+      {
+        "id": "10",
+        "fecha": "2026-07-19",
+        "concepto": "Pagó directo Santi",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 126110,
+        "costo_carne": 0,
+        "saldo": 97385,
+        "notas": ""
+      },
+      {
+        "id": "11",
+        "fecha": "2026-07-23",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 277165,
+        "costo_carne": 362515,
+        "saldo": 182735,
+        "notas": "372545"
+      },
+      {
+        "id": "12",
+        "fecha": "2026-07-29",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 44735,
+        "costo_carne": 153955,
+        "saldo": 291955,
+        "notas": "ok"
+      },
+      {
+        "id": "13",
+        "fecha": "2026-07-30",
+        "concepto": "Mercaderia semana",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 24050,
+        "costo_carne": 235065,
+        "saldo": 502970,
+        "notas": "ok"
+      },
+      {
+        "id": "14",
+        "fecha": "2026-07-30",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercacoPago",
+        "pago_a_proveedor": 205785,
+        "costo_carne": 0,
+        "saldo": 297185,
+        "notas": ""
+      },
+      {
+        "id": "15",
+        "fecha": "2026-07-31",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 111587.5,
+        "costo_carne": 0,
+        "saldo": 185597.5,
+        "notas": ""
+      },
+      {
+        "id": "16",
+        "fecha": "2026-08-07",
+        "concepto": "Deuda semana pasada",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 83250,
+        "costo_carne": 71060,
+        "saldo": 173407.5,
+        "notas": ""
+      },
+      {
+        "id": "17",
+        "fecha": "2026-08-14",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 1181400,
+        "costo_carne": 1089925,
+        "saldo": 81932.5,
+        "notas": ""
+      },
+      {
+        "id": "18",
+        "fecha": "2026-08-14",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 52675,
+        "costo_carne": 0,
+        "saldo": 29257.5,
+        "notas": ""
+      },
+      {
+        "id": "19",
+        "fecha": "2026-08-19",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 100675,
+        "costo_carne": 87625,
+        "saldo": 16207.5,
+        "notas": ""
+      },
+      {
+        "id": "20",
+        "fecha": "2026-08-27",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 610700,
+        "costo_carne": 612790,
+        "saldo": 18297.5,
+        "notas": "acá son como 708.000 aprox"
+      },
+      {
+        "id": "21",
+        "fecha": "2026-09-04",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 706790,
+        "costo_carne": 679130,
+        "saldo": -9362.5,
+        "notas": ""
+      },
+      {
+        "id": "22",
+        "fecha": "2026-09-11",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 193095,
+        "costo_carne": 173895,
+        "saldo": -28562.5,
+        "notas": "Me transferiste AR$15.000"
+      },
+      {
+        "id": "23",
+        "fecha": "2026-09-18",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 660145,
+        "costo_carne": 654190,
+        "saldo": -34517.5,
+        "notas": ""
+      },
+      {
+        "id": "24",
+        "fecha": "2026-09-25",
+        "concepto": "Deuda semana",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 195705,
+        "costo_carne": 117680,
+        "saldo": -112542.5,
+        "notas": ""
+      },
+      {
+        "id": "25",
+        "fecha": "2026-09-29",
+        "concepto": "Deuda semana",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 121455,
+        "costo_carne": 105185,
+        "saldo": -128812.5,
+        "notas": "Me transferiste AR$16.000"
+      },
+      {
+        "id": "26",
+        "fecha": "2026-09-01",
+        "concepto": "Deuda seamana",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 140480,
+        "costo_carne": 131545,
+        "saldo": -137747.5,
+        "notas": "Mi ganancia que no cobré aú es AR$23.810"
+      },
+      {
+        "id": "27",
+        "fecha": "2026-10-10",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 342270,
+        "costo_carne": 323740,
+        "saldo": -156277.5,
+        "notas": ""
+      },
+      {
+        "id": "28",
+        "fecha": "2026-10-17",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 383955,
+        "costo_carne": 387830,
+        "saldo": -152402.5,
+        "notas": ""
+      },
+      {
+        "id": "29",
+        "fecha": "2026-11-18",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 222590,
+        "costo_carne": 203570,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "30",
+        "fecha": "2026-12-02",
+        "concepto": "Pago directo clientes",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 235080,
+        "costo_carne": 235080,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "31",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "32",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "33",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "34",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "35",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "36",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "37",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "38",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "39",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "40",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": -171422.5,
+        "notas": ""
+      },
+      {
+        "id": "41",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "42",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "43",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "44",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "45",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "46",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "47",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "48",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "49",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "50",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "51",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "52",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "53",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "54",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "55",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "56",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "57",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "58",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "59",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "60",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "61",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "62",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "63",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "64",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "65",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "66",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "67",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "68",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "69",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "70",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "71",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "72",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "73",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "74",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "75",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "76",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "77",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "78",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "79",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "80",
+        "fecha": "",
+        "concepto": "Movimiento",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 0,
+        "costo_carne": 0,
+        "saldo": 0,
+        "notas": ""
+      },
+      {
+        "id": "81",
+        "fecha": "2026-11-30",
+        "concepto": "Deuda",
+        "medio_pago": "MercadoPago",
+        "pago_a_proveedor": 104600,
+        "costo_carne": 104600,
+        "saldo": 104600,
+        "notas": ""
+      }
+    ],
+    "ofertas": []
+  }
+}
