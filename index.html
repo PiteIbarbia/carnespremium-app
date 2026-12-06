@@ -286,7 +286,7 @@
             <span style="font-size: 1.2rem;">📅</span>
             <div>
               <div id="dashActivePeriodText" style="font-size: 1rem; font-weight: 800; color: #fff;">
-                Período: Noviembre 2026
+                Período: Año 2026 Completo
               </div>
               <div style="font-size: 0.75rem; color: var(--text-muted);">
                 Visualizando métricas, volumen en kilos y registro histórico
@@ -295,8 +295,8 @@
           </div>
           <!-- Botones de Acceso Rápido -->
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-            <button type="button" id="btnQuickNov2026" class="period-quick-btn" style="background: rgba(16, 185, 129, 0.2); color: var(--accent-green); border-color: rgba(16, 185, 129, 0.4);">
-              ⚡ Noviembre 2026
+            <button type="button" id="btnQuickCurrentMonth" class="period-quick-btn" style="background: rgba(16, 185, 129, 0.2); color: var(--accent-green); border-color: rgba(16, 185, 129, 0.4);">
+              ⚡ Diciembre 2026
             </button>
             <button type="button" id="btnQuickYear2026" class="period-quick-btn" style="background: rgba(59, 130, 246, 0.2); color: var(--accent-blue); border-color: rgba(59, 130, 246, 0.4);">
               📆 Todo 2026
@@ -311,7 +311,7 @@
           <!-- Filtro de Año -->
           <div style="display: flex; align-items: center; gap: 6px;">
             <label for="dashYearFilter" style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); white-space: nowrap;">Filtrar Año:</label>
-            <select id="dashYearFilter" class="form-control" style="width: auto; min-width: 130px; padding: 6px 12px; font-size: 0.85rem; font-weight: 700;">
+            <select id="dashYearFilter" class="form-control" autocomplete="off" style="width: auto; min-width: 130px; padding: 6px 12px; font-size: 0.85rem; font-weight: 700;">
               <option value="2026" selected>Año 2026</option>
               <option value="all">Todos los Años</option>
             </select>
@@ -320,9 +320,10 @@
           <!-- Filtro de Mes -->
           <div style="display: flex; align-items: center; gap: 6px;">
             <label for="dashMonthFilter" style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); white-space: nowrap;">Filtrar Mes:</label>
-            <select id="dashMonthFilter" class="form-control" style="width: auto; min-width: 170px; padding: 6px 12px; font-size: 0.85rem; font-weight: 700;">
-              <option value="all">Todo el Año (2026)</option>
-              <option value="Noviembre" selected>Noviembre</option>
+            <select id="dashMonthFilter" class="form-control" autocomplete="off" style="width: auto; min-width: 170px; padding: 6px 12px; font-size: 0.85rem; font-weight: 700;">
+              <option value="all" selected>Todo el Año (2026)</option>
+              <option value="Diciembre">Diciembre</option>
+              <option value="Noviembre">Noviembre</option>
               <option value="Octubre">Octubre</option>
               <option value="Septiembre">Septiembre</option>
               <option value="Agosto">Agosto</option>

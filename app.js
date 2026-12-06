@@ -168,21 +168,24 @@ async function loadInitialData() {
     const localOfertas = localStorage.getItem('carniceria_ofertas');
 
     if (localVentas && localClientes && localProductos) {
-      AppState.ventas = JSON.parse(localVentas);
+      AppState.ventas = normalizeVentasBatch(JSON.parse(localVentas));
       AppState.clientes = JSON.parse(localClientes);
       AppState.productos = JSON.parse(localProductos);
       AppState.pedidos = localPedidos ? JSON.parse(localPedidos) : [];
       AppState.proveedor = localProveedor ? JSON.parse(localProveedor) : [];
       AppState.ofertas = localOfertas ? JSON.parse(localOfertas) : [];
 
-      // Integrar ventas históricas/nuevas de ventas.json que no estén en localStorage (asegura que Noviembre siempre aparezca)
+      // Integrar ventas históricas/nuevas de ventas.json que no estén en localStorage (protege Abril-Diciembre)
       try {
         const vtaRes = await fetch('./database/ventas.json').then(r => r.json()).catch(() => []);
         if (Array.isArray(vtaRes) && vtaRes.length > 0) {
+          const cleanJsonVentas = normalizeVentasBatch(vtaRes);
+          const ventaKey = (v) => `${(v.id_ticket || v.id || '').toString().trim()}|${v.fecha || ''}|${(v.corte || '').toLowerCase().trim()}`;
+          const existingKeys = new Set(AppState.ventas.map(ventaKey));
           const existingIds = new Set(AppState.ventas.map(v => String(v.id)));
           let added = false;
-          vtaRes.forEach(v => {
-            if (!existingIds.has(String(v.id))) {
+          cleanJsonVentas.forEach(v => {
+            if (!existingIds.has(String(v.id)) && !existingKeys.has(ventaKey(v))) {
               AppState.ventas.push(v);
               added = true;
             }
@@ -207,7 +210,7 @@ async function loadInitialData() {
 
       AppState.productos = prodRes;
       AppState.clientes = cliRes.map(normalizeClient);
-      AppState.ventas = vtaRes;
+      AppState.ventas = normalizeVentasBatch(vtaRes);
       AppState.pedidos = pedRes;
       AppState.proveedor = provRes;
       AppState.ofertas = ofRes;
@@ -256,39 +259,118 @@ function normalizeProduct(p) {
   };
 }
 
+function roundMoney(n) {
+  const r = Math.round((Number(n) || 0) * 100) / 100;
+  return Math.abs(r) < 0.01 ? 0 : r;
+}
+
 function normalizeVenta(v) {
-  const total = Number(v.total_venta || v.total_ticket || (Number(v.kg_vendidos || 0) * Number(v.precio_x_kg || 0)) || 0);
-  const recibido = v.monto_recibido !== undefined && v.monto_recibido !== '' ? Number(v.monto_recibido) : total;
+  const kg = Number(v.kg_vendidos || v.kilos || 0);
+  const precio = Number(v.precio_x_kg || v.precio_kg || 0);
+  const costoKg = Number(v.costo_x_kg || v.costo_kg || 0);
+  const subtotal = roundMoney(v.subtotal_venta || (kg * precio) || v.total_venta || v.total_ticket || 0);
+  const totalRaw = (v.total_venta !== undefined && v.total_venta !== '') ? Number(v.total_venta) : subtotal;
+  const total = roundMoney(totalRaw);
+  const costoTotal = roundMoney(v.costo_total || (kg * costoKg));
+  const recibido = v.monto_recibido !== undefined && v.monto_recibido !== '' ? roundMoney(v.monto_recibido) : total;
   // Convención contable: saldo_cliente = total_venta - monto_recibido
   // Positivo (+) = Debe el cliente; Negativo (-) = A favor del cliente; Cero = Pagó exacto
-  let saldo = v.saldo_cliente !== undefined && v.saldo_cliente !== '' ? Number(v.saldo_cliente) : (total - recibido);
+  let saldo = v.saldo_cliente !== undefined && v.saldo_cliente !== '' ? roundMoney(v.saldo_cliente) : roundMoney(total - recibido);
 
   return {
-    id: v.id || v.id_ticket || String(Date.now() + Math.random()),
-    id_ticket: v.id_ticket || v.id || '',
+    id: String(v.id || v.id_ticket || Date.now() + Math.random()),
+    id_ticket: String(v.id_ticket || v.id || ''),
     fecha: v.fecha ? String(v.fecha).split('T')[0] : '',
     mes: v.mes || '',
     cliente: (v.cliente || '').trim(),
     corte: (v.corte || '').trim(),
-    kg_vendidos: Number(v.kg_vendidos || v.kilos || 0),
-    costo_x_kg: Number(v.costo_x_kg || v.costo_kg || 0),
-    costo_total: Number(v.costo_total || 0),
-    precio_x_kg: Number(v.precio_x_kg || v.precio_kg || 0),
-    subtotal_venta: Number(v.subtotal_venta || (Number(v.kg_vendidos || 0) * Number(v.precio_x_kg || 0))),
-    descuento_ticket: Number(v.descuento_ticket || v.descuento || 0),
-    total_ticket: Number(v.total_ticket || total),
+    kg_vendidos: kg,
+    costo_x_kg: costoKg,
+    costo_total: costoTotal,
+    precio_x_kg: precio,
+    subtotal_venta: subtotal,
+    descuento_ticket: roundMoney(v.descuento_ticket || v.descuento || 0),
+    total_ticket: roundMoney(v.total_ticket || total),
     total_venta: total,
-    margen_bruto: Number(v.margen_bruto || (total - Number(v.costo_total || 0))),
-    ganancia_neta: Number(v.ganancia_neta || 0),
+    margen_bruto: roundMoney(v.margen_bruto !== undefined && v.margen_bruto !== '' ? v.margen_bruto : (total - costoTotal)),
+    ganancia_neta: roundMoney(v.ganancia_neta || 0),
     etapa_margen: v.etapa_margen || '',
     medio_pago: v.medio_pago || 'MercadoPago',
-    cobro_efectivo: Number(v.cobro_efectivo || 0),
-    cobro_digital: Number(v.cobro_digital || 0),
+    cobro_efectivo: roundMoney(v.cobro_efectivo || 0),
+    cobro_digital: roundMoney(v.cobro_digital || 0),
     monto_recibido: recibido,
     saldo_cliente: saldo,
     estado_pago: saldo === 0 ? 'Pagó' : (saldo < 0 ? 'A favor' : 'Saldo Pendiente'),
     observaciones: v.observaciones || ''
   };
+}
+
+/**
+ * Normaliza un lote de ventas corrigiendo IDs repetidos y totales duplicados en tickets multi-corte
+ */
+function normalizeVentasBatch(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const normalized = rawList.map(normalizeVenta);
+
+  // Agrupar por id_ticket para detectar tickets multi-corte
+  const groups = {};
+  normalized.forEach(v => {
+    const tk = v.id_ticket || v.id;
+    if (!groups[tk]) groups[tk] = [];
+    groups[tk].push(v);
+  });
+
+  Object.entries(groups).forEach(([tk, items]) => {
+    const subSum = items.reduce((acc, x) => acc + (x.subtotal_venta || (x.kg_vendidos * x.precio_x_kg) || 0), 0);
+    items.forEach((v, idx) => {
+      // Asegurar ID único por fila dentro del ticket
+      if (items.length > 1 && String(v.id) === String(tk)) {
+        v.id = `${tk}-${idx + 1}`;
+      }
+      // Si un ticket multi-corte llegó con total_venta === total_ticket (error de lectura de planilla),
+      // reconstruir el importe real individual de este corte (subtotal - descuento proporcional)
+      if (items.length > 1 && v.subtotal_venta > 0 && v.total_ticket > v.subtotal_venta && Math.abs(v.total_venta - v.total_ticket) < 1) {
+        const descItem = (subSum > 0 && v.descuento_ticket > 0) ? roundMoney((v.subtotal_venta / subSum) * v.descuento_ticket) : 0;
+        v.total_venta = roundMoney(v.subtotal_venta - descItem);
+        v.margen_bruto = roundMoney(v.total_venta - v.costo_total);
+      }
+    });
+  });
+
+  return normalized;
+}
+
+/**
+ * Fusiona ventas traídas desde Google Sheets sin perder nunca el histórico (Abril–Noviembre)
+ */
+function mergeVentasWithSheets(sheetRawList) {
+  const sheetVentas = normalizeVentasBatch(sheetRawList);
+  if (sheetVentas.length === 0) return AppState.ventas;
+
+  // Si Google Sheets ya contiene el histórico completo (>= 200 filas o fechas anteriores a mayo 2026), usar Sheets como fuente completa
+  const hasEarlyHistory = sheetVentas.some(v => v.fecha && v.fecha <= '2026-06-01');
+  if (sheetVentas.length >= 200 || hasEarlyHistory) {
+    return sheetVentas.sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+  }
+
+  // Si Google Sheets tiene solo registros recientes (ej: solo Diciembre), conservar histórico anterior intacto
+  let minSheetDate = '9999-99-99';
+  sheetVentas.forEach(v => {
+    if (v.fecha && v.fecha < minSheetDate) minSheetDate = v.fecha;
+  });
+
+  const sheetTickets = new Set(sheetVentas.map(v => String(v.id_ticket || v.id)));
+  const ventaKey = (v) => `${(v.id_ticket || v.id || '').toString().trim()}|${v.fecha || ''}|${(v.corte || '').toLowerCase().trim()}`;
+  const sheetKeys = new Set(sheetVentas.map(ventaKey));
+
+  const preservedHist = (AppState.ventas || []).filter(v => {
+    const tk = String(v.id_ticket || v.id);
+    if (sheetTickets.has(tk) || sheetKeys.has(ventaKey(v))) return false;
+    // Conservar registros anteriores a la fecha mínima presente en Google Sheets
+    return !v.fecha || v.fecha < minSheetDate;
+  });
+
+  return [...sheetVentas, ...preservedHist].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
 }
 
 function normalizeMovimientoLucas(m) {
@@ -460,10 +542,21 @@ function populatePeriodFilters(resetSelection = false) {
     monthSelect.appendChild(opt);
   });
 
+  // Actualizar botón de acceso rápido al mes en curso dinámicamente
+  const mesesArr = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  const now = new Date();
+  const currentMonthName = mesesArr[now.getMonth()];
+  const currentYearStr = String(now.getFullYear());
+  const btnCurrentMonth = document.getElementById('btnQuickCurrentMonth') || document.getElementById('btnQuickNov2026');
+  if (btnCurrentMonth) {
+    btnCurrentMonth.textContent = `⚡ ${currentMonthName} ${currentYearStr}`;
+  }
+
   if (!resetSelection && prevMonth) {
     monthSelect.value = prevMonth;
   } else {
-    monthSelect.value = (salesCountByMonth['Noviembre'] > 0) ? 'Noviembre' : 'all';
+    // Opción A: Mostrar por defecto "Todo el Año 2026" (acumulado anual + histórico mensual)
+    monthSelect.value = 'all';
   }
 }
 
@@ -627,12 +720,16 @@ function setupEventListeners() {
   }
 
   // Botones de Acceso Rápido de Período
-  const btnNov = document.getElementById('btnQuickNov2026');
-  if (btnNov) {
-    btnNov.addEventListener('click', () => {
-      if (yearFilterEl) yearFilterEl.value = '2026';
+  const btnCurrentMonth = document.getElementById('btnQuickCurrentMonth') || document.getElementById('btnQuickNov2026');
+  if (btnCurrentMonth) {
+    btnCurrentMonth.addEventListener('click', () => {
+      const mesesArr = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      const now = new Date();
+      const mesActual = mesesArr[now.getMonth()];
+      const anioActual = String(now.getFullYear());
+      if (yearFilterEl) yearFilterEl.value = anioActual;
       populatePeriodFilters(false);
-      if (monthFilterEl) monthFilterEl.value = 'Noviembre';
+      if (monthFilterEl) monthFilterEl.value = mesActual;
       renderDashboard();
       renderCharts();
     });
@@ -2272,11 +2369,24 @@ function renderProveedor() {
 // ====================================================================
 // 14. DASHBOARD, MÉTRICAS & CHART.JS
 // ====================================================================
+function syncVentasConSheets() {
+  if (!AppState.sheetsApiUrl) return;
+  updateStatusBadge('syncing');
+  fetch(AppState.sheetsApiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'sincronizar_todo_historico', ventas: AppState.ventas })
+  })
+    .then(r => r.json())
+    .then(() => updateStatusBadge('connected'))
+    .catch(() => updateStatusBadge('offline'));
+}
+
 function renderDashboard() {
   const yearSelect = document.getElementById('dashYearFilter');
   const monthSelect = document.getElementById('dashMonthFilter');
   const filterYear = yearSelect ? yearSelect.value : '2026';
-  const filterMonth = monthSelect ? monthSelect.value : 'Noviembre';
+  const filterMonth = monthSelect ? monthSelect.value : 'all';
 
   const mesesNombres = ["", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
@@ -2473,18 +2583,16 @@ function handleSaveSaleEdit(e) {
   const mIdx = parseInt(fecha.split('-')[1], 10);
   const mes = meses[mIdx] || v.mes;
 
-  const subtotal = kilos * precioKg;
-  const costoTotal = kilos * costoKg;
+  const subtotal = roundMoney(kilos * precioKg);
+  const costoTotal = roundMoney(kilos * costoKg);
   const totalVenta = subtotal;
-  const margenTotal = totalVenta - costoTotal;
+  const margenTotal = roundMoney(totalVenta - costoTotal);
 
   // Regla de ganancia histórica
   let gananciaNeta = margenTotal;
   if (fecha <= '2026-06-22') {
-    gananciaNeta = margenTotal * 0.5;
+    gananciaNeta = roundMoney(margenTotal * 0.5);
   }
-
-  const saldoCliente = totalVenta - montoRecibido;
 
   v.fecha = fecha;
   v.mes = mes;
@@ -2500,15 +2608,28 @@ function handleSaveSaleEdit(e) {
   v.ganancia_neta = gananciaNeta;
   v.etapa_margen = fecha <= '2026-06-22' ? '50% Compartida' : '100% Directa';
   v.medio_pago = medioPago;
-  v.monto_recibido = montoRecibido;
-  v.saldo_cliente = saldoCliente;
-  v.estado_pago = saldoCliente === 0 ? 'Pagó' : (saldoCliente < 0 ? 'A favor' : 'Saldo Pendiente');
   v.observaciones = obs;
+
+  // Recalcular total del ticket y saldo considerando otros cortes si es un ticket multi-corte
+  const siblings = v.id_ticket ? AppState.ventas.filter(x => x.id_ticket === v.id_ticket) : [v];
+  const ticketTotalSum = roundMoney(siblings.reduce((acc, x) => acc + (Number(x.total_venta) || 0), 0));
+  const saldoCliente = roundMoney(ticketTotalSum - montoRecibido);
+  const estadoPago = saldoCliente === 0 ? 'Pagó' : (saldoCliente < 0 ? 'A favor' : 'Saldo Pendiente');
+
+  siblings.forEach(s => {
+    s.total_ticket = ticketTotalSum;
+    s.monto_recibido = montoRecibido;
+    s.saldo_cliente = saldoCliente;
+    s.estado_pago = estadoPago;
+    s.medio_pago = medioPago;
+  });
 
   calculateClientBalances();
   saveLocalData();
   renderDashboard();
+  renderCharts();
   renderClientes();
+  syncVentasConSheets();
   document.getElementById('saleEditModal').classList.remove('active');
   alert(`¡Venta #${v.id} corregida con éxito!`);
 }
@@ -2537,7 +2658,9 @@ window.deleteVenta = function(saleId) {
     calculateClientBalances();
     saveLocalData();
     renderDashboard();
+    renderCharts();
     renderClientes();
+    syncVentasConSheets();
     alert('Venta eliminada. Se recalcularon los saldos del cliente y métricas.');
   }
 };
@@ -2556,7 +2679,7 @@ window.verTicketHistorico = function(idTicket) {
 
   const subtotal = matching.reduce((acc, m) => acc + (m.total_venta || 0), 0);
   const total = first.total_ticket || subtotal;
-  const recibido = first.monto_recibido || total;
+  const recibido = first.monto_recibido !== undefined ? Number(first.monto_recibido) : total;
 
   const ticketData = {
     id_ticket: first.id_ticket || first.id,
@@ -2607,7 +2730,7 @@ function renderCharts() {
   const yearSelect = document.getElementById('dashYearFilter');
   const monthSelect = document.getElementById('dashMonthFilter');
   const filterYear = yearSelect ? yearSelect.value : '2026';
-  const filterMonth = monthSelect ? monthSelect.value : 'Noviembre';
+  const filterMonth = monthSelect ? monthSelect.value : 'all';
 
   const mesesNombres = ["", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
@@ -2826,7 +2949,7 @@ async function syncFromSheetsSilently() {
         AppState.clientes = json.data.clientes.map(normalizeClient);
       }
       if (json.data.ventas && json.data.ventas.length > 0) {
-        AppState.ventas = json.data.ventas.map(normalizeVenta);
+        AppState.ventas = mergeVentasWithSheets(json.data.ventas);
       }
       if (json.data.pedidos && json.data.pedidos.length > 0) {
         AppState.pedidos = json.data.pedidos.map(normalizePedido);

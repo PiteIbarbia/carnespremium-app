@@ -579,8 +579,14 @@ function leerVentasComoJSON(sheet) {
   if (rows.length < 2) return [];
 
   const headers = rows[0].map(h => String(h).trim().toLowerCase().replace(/[\s\/\-\.]+/g, '_'));
-  const list = [];
+  const round2 = (n) => {
+    const r = Math.round((Number(n) || 0) * 100) / 100;
+    return Math.abs(r) < 0.01 ? 0 : r;
+  };
 
+  // Primera pasada: calcular subtotal total por ticket para prorratear descuentos en tickets multi-corte
+  const rawObjs = [];
+  const ticketSubtotalSums = {};
   for (let i = 1; i < rows.length; i++) {
     const row = rows[i];
     if (row.every(c => c === '')) continue;
@@ -589,6 +595,23 @@ function leerVentasComoJSON(sheet) {
     for (let j = 0; j < headers.length; j++) {
       obj[headers[j]] = row[j];
     }
+    const idTicket = String(obj.id_ticket || ('TCK-' + i));
+    const kg = Number(obj.kg_vendidos || 0);
+    const precio = Number(obj.precio_x_kg || 0);
+    const sub = round2(obj.subtotal_venta || (kg * precio) || obj.total_venta || obj.total_ticket || 0);
+
+    ticketSubtotalSums[idTicket] = (ticketSubtotalSums[idTicket] || 0) + sub;
+    rawObjs.push({ rowIndex: i, obj: obj, idTicket: idTicket, sub: sub });
+  }
+
+  const list = [];
+  const ticketItemCounts = {};
+
+  rawObjs.forEach(function(entry) {
+    const i = entry.rowIndex;
+    const obj = entry.obj;
+    const idTicket = entry.idTicket;
+    ticketItemCounts[idTicket] = (ticketItemCounts[idTicket] || 0) + 1;
 
     let fechaStr = '';
     if (obj.fecha instanceof Date) {
@@ -597,36 +620,51 @@ function leerVentasComoJSON(sheet) {
       fechaStr = String(obj.fecha).split('T')[0];
     }
 
-    const total = Number(obj.total_venta || obj.total_ticket || 0);
-    const recibido = obj.monto_recibido !== undefined && obj.monto_recibido !== '' ? Number(obj.monto_recibido) : total;
-    const saldo = obj.saldo_cliente !== undefined && obj.saldo_cliente !== '' ? Number(obj.saldo_cliente) : (total - recibido);
+    const kg = Number(obj.kg_vendidos || 0);
+    const costoKg = Number(obj.costo_x_kg || 0);
+    const costoTotal = round2(obj.costo_total || (kg * costoKg));
+    const precioKg = Number(obj.precio_x_kg || 0);
+    const subtotalVenta = entry.sub;
+    const descuentoTicket = round2(obj.descuento_ticket || 0);
+    const ticketSubSum = ticketSubtotalSums[idTicket] || subtotalVenta;
+    const descuentoItem = (ticketSubSum > 0 && descuentoTicket > 0)
+      ? round2((subtotalVenta / ticketSubSum) * descuentoTicket)
+      : 0;
+
+    // Importe neto del corte (NUNCA copiar el TOTAL_TICKET completo en cada fila de un ticket multi-corte)
+    const totalVentaItem = (obj.total_venta !== undefined && obj.total_venta !== '')
+      ? round2(obj.total_venta)
+      : round2(subtotalVenta - descuentoItem);
+    const totalTicket = round2(obj.total_ticket || (ticketSubSum - descuentoTicket) || totalVentaItem);
+    const recibido = obj.monto_recibido !== undefined && obj.monto_recibido !== '' ? round2(obj.monto_recibido) : totalTicket;
+    const saldo = obj.saldo_cliente !== undefined && obj.saldo_cliente !== '' ? round2(obj.saldo_cliente) : round2(totalTicket - recibido);
 
     list.push({
-      id: String(obj.id || obj.id_ticket || i),
-      id_ticket: String(obj.id_ticket || ('TCK-' + i)),
+      id: String(obj.id || (idTicket + '-' + ticketItemCounts[idTicket])),
+      id_ticket: idTicket,
       fecha: fechaStr,
       mes: String(obj.mes || ''),
       cliente: String(obj.cliente || '').trim(),
       corte: String(obj.corte || '').trim(),
-      kg_vendidos: Number(obj.kg_vendidos || 0),
-      costo_x_kg: Number(obj.costo_x_kg || 0),
-      costo_total: Number(obj.costo_total || 0),
-      precio_x_kg: Number(obj.precio_x_kg || 0),
-      subtotal_venta: Number(obj.subtotal_venta || total),
-      descuento_ticket: Number(obj.descuento_ticket || 0),
-      total_ticket: Number(obj.total_ticket || total),
-      total_venta: total,
-      ganancia_neta: Number(obj.ganancia_neta_item || obj.ganancia_neta || 0),
+      kg_vendidos: kg,
+      costo_x_kg: costoKg,
+      costo_total: costoTotal,
+      precio_x_kg: precioKg,
+      subtotal_venta: subtotalVenta,
+      descuento_ticket: descuentoTicket,
+      total_ticket: totalTicket,
+      total_venta: totalVentaItem,
+      ganancia_neta: round2(obj.ganancia_neta_item || obj.ganancia_neta || (totalVentaItem - costoTotal)),
       etapa_margen: String(obj.etapa_margen || ''),
       medio_pago: String(obj.medio_pago || 'MercadoPago'),
-      cobro_efectivo: Number(obj.cobro_efectivo || 0),
-      cobro_digital: Number(obj.cobro_digital || 0),
+      cobro_efectivo: round2(obj.cobro_efectivo || 0),
+      cobro_digital: round2(obj.cobro_digital || 0),
       monto_recibido: recibido,
       saldo_cliente: saldo,
       estado_pago: String(obj.estado_pago || (saldo === 0 ? 'Pagó' : (saldo < 0 ? 'A favor' : 'Saldo Pendiente'))),
       observaciones: String(obj.observaciones || '')
     });
-  }
+  });
   return list;
 }
 
