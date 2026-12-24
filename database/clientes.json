@@ -53,7 +53,7 @@
     "telefono": "54 911-6369-0104",
     "telefono_whatsapp": "5491163690104",
     "domicilio": "",
-    "notas": "Mamá Fran Rodillo"
+    "notas": "Máma Fran Rodillo"
   },
   {
     "id": "8",
@@ -129,7 +129,7 @@
   },
   {
     "id": "17",
-    "nombre": "Isabel Lopez Lacarrere (Isa)",
+    "nombre": "Isabel Lopez Lacarrere",
     "telefono": "54 911-4444-7034",
     "telefono_whatsapp": "5491144447034",
     "domicilio": "Barrio Sunny, Tigre",
@@ -353,7 +353,7 @@
   },
   {
     "id": "45",
-    "nombre": "Amparo Nogueira",
+    "nombre": "Amapro Nogueira",
     "telefono": "54 911-6959-1241",
     "telefono_whatsapp": "5491169591241",
     "domicilio": "Juan Jose Diaz 1068, San Isidro",
@@ -361,7 +361,7 @@
   },
   {
     "id": "46",
-    "nombre": "Fernando Zambra",
+    "nombre": "Fernadno Zambra",
     "telefono": "",
     "telefono_whatsapp": "",
     "domicilio": "",
@@ -378,10 +378,10 @@
   {
     "id": "48",
     "nombre": "Santi Perrota",
-    "telefono": "",
-    "telefono_whatsapp": "",
-    "domicilio": "",
-    "notas": ""
+    "telefono": "54 911-3374-6439",
+    "telefono_whatsapp": "5491133746439",
+    "domicilio": "Caseros 1232, San Isidro",
+    "notas": "Jose puede recibir, entre España y Heroes de Malvinas"
   },
   {
     "id": "49",
@@ -438,5 +438,29 @@
     "telefono_whatsapp": "",
     "domicilio": "Santa Catalina 6105, en victoria",
     "notas": "Lote 71"
+  },
+  {
+    "id": "56",
+    "nombre": "Inés Grau",
+    "telefono": "54 911-3309-0784",
+    "telefono_whatsapp": "5491133090784",
+    "domicilio": "Maritn Corondo 1066, Acassuso",
+    "notas": ""
+  },
+  {
+    "id": "57",
+    "nombre": "Manzan de Cortés",
+    "telefono": "54 911-6411-1023",
+    "telefono_whatsapp": "5491164111023",
+    "domicilio": "",
+    "notas": ""
+  },
+  {
+    "id": "58",
+    "nombre": "Elena Linn",
+    "telefono": "54 911-5991-3434",
+    "telefono_whatsapp": "5491159913434",
+    "domicilio": "Paunero 1549, Martinez",
+    "notas": "Dpto 10, mamá de Sole Ezcurra"
   }
 ]
