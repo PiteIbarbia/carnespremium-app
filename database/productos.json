@@ -5,7 +5,8 @@
     "costo_kg": 20000,
     "precio_kg": 22000,
     "ganancia_kg": 2000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "2",
@@ -13,7 +14,8 @@
     "costo_kg": 20000,
     "precio_kg": 24000,
     "ganancia_kg": 4000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "3",
@@ -21,7 +23,8 @@
     "costo_kg": 21000,
     "precio_kg": 23000,
     "ganancia_kg": 2000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "4",
@@ -29,7 +32,8 @@
     "costo_kg": 27000,
     "precio_kg": 29000,
     "ganancia_kg": 2000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "5",
@@ -37,7 +41,8 @@
     "costo_kg": 19000,
     "precio_kg": 22000,
     "ganancia_kg": 3000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "6",
@@ -45,7 +50,8 @@
     "costo_kg": 17500,
     "precio_kg": 19500,
     "ganancia_kg": 2000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "7",
@@ -53,7 +59,8 @@
     "costo_kg": 19000,
     "precio_kg": 21000,
     "ganancia_kg": 2000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "8",
@@ -61,7 +68,8 @@
     "costo_kg": 19000,
     "precio_kg": 22000,
     "ganancia_kg": 3000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "9",
@@ -69,7 +77,8 @@
     "costo_kg": 14000,
     "precio_kg": 16000,
     "ganancia_kg": 2000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "10",
@@ -77,7 +86,8 @@
     "costo_kg": 19000,
     "precio_kg": 23000,
     "ganancia_kg": 4000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "11",
@@ -85,7 +95,8 @@
     "costo_kg": 17000,
     "precio_kg": 20000,
     "ganancia_kg": 3000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "12",
@@ -93,7 +104,8 @@
     "costo_kg": 17000,
     "precio_kg": 22000,
     "ganancia_kg": 5000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "13",
@@ -101,7 +113,8 @@
     "costo_kg": 0,
     "precio_kg": 29000,
     "ganancia_kg": 29000,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   },
   {
     "id": "14",
@@ -109,6 +122,7 @@
     "costo_kg": 7500,
     "precio_kg": 9000,
     "ganancia_kg": 1500,
-    "notas": ""
+    "notas": "",
+    "precio_mayorista": 0
   }
 ]

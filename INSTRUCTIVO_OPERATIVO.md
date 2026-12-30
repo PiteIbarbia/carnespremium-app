@@ -26,7 +26,8 @@
 2. Completá:
    * **Fecha Pedido** y **Fecha Entrega / Retiro**.
    * **Estado del Ticket:** dejalo en **`⏳ Por Pesar (Pedido)`**.
-   * **Cliente:** elegí o escribí el nombre *(si tiene deuda o plata a favor previa, te avisa arriba al instante)*.
+   * **Cliente:** elegí o escribí el nombre *(si tiene deuda o plata a favor previa, te avisa arriba al instante; si está marcado como **Mayorista**, el ticket cambia automático a lista Mayorista)*.
+   * **Canal / Lista de Precio:** elegí **`🛍️ Minorista`** o **`📦 Mayorista`** *(si el pedido supera los `10 Kg`, la App también te sugiere activar Mayorista con 1 clic)*.
 3. Agregá **todos los cortes juntos** en el mismo ticket (`Corte` + `Kilos estimados` -> **`➕ Agregar`**).
 4. Tocá **`💾 Guardar Ticket`**.
    * Queda guardado en **`⏳ Por Pesar`** y se suma automáticamente a la lista de compras para Lucas.
@@ -87,7 +88,13 @@
 * **Registrar transferencias tuyas a Lucas:** Completá el formulario superior (**Fecha**, **Concepto**, **Transferí / Pagué ($)**) y tocá **`➕ Registrar Movimiento`**.
 * **Editar / Borrar / Saldar a `$0`:** Usá **`✏️`** o **`🗑️`** en cualquier fila (recalcula todos los saldos en cadena), o tocá **`⚖️ Saldar a $0`** arriba a la derecha.
 
-### C. Ver, Editar y Cambiar Estados en la App o en Google Sheets
+### C. Venta Mayorista y Listas de Precios (`🥩 Cortes`, `👥 Clientes` y `📊 Métricas`)
+* **Precios por Corte (`🥩 Cortes`):** Cada corte tiene `Costo (Lucas)` (idéntico en ambos canales), `Precio Minorista ($/Kg)` y `Precio Mayorista ($/Kg)`. Si un corte tiene Mayorista en `$0`, la App usa el precio Minorista como respaldo.
+* **Clientes Mayoristas (`👥 Clientes`):** En **`✏️ Editar`** podés asignar la lista habitual **`📦 Mayorista`** o **`🛍️ Minorista`**.
+* **Cambio rápido en el Ticket:** Dentro de cualquier ticket podés alternar **`🛍️ Minorista`** / **`📦 Mayorista`** en cualquier momento (y si ya cargaste cortes, actualiza sus precios al instante).
+* **Filtro de Canal (`📊 Métricas` y Excel):** Arriba en Métricas podés filtrar **`Todos los Canales`**, **`🛍️ Minorista`** o **`📦 Mayorista`**. En Google Sheets todos los tickets conviven en la misma hoja **`VENTAS`** con la columna **`CANAL`**.
+
+### D. Ver, Editar y Cambiar Estados en la App o en Google Sheets
 * **Todo es 1 fila = 1 ticket** tanto en la pestaña **`📊 Métricas`** como en la hoja **`VENTAS`** de tu Google Sheet.
 * **Desde la App:** En **`🧾 Tickets`** o en **`📊 Métricas`**, buscá cualquier ticket y usá `📄` (Ver/Imprimir), `📲` (WhatsApp), `💵` (Cobrar deuda), `✏️` (Editar cortes/kilos/estado) o `🗑️` (Eliminar).
 * **Desde Google Sheets (hoja `VENTAS`):**

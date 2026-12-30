@@ -11,7 +11,7 @@
  */
 
 const VENTAS_HEADERS = [
-  'ID_TICKET', 'FECHA', 'FECHA_ENTREGA', 'MES', 'CLIENTE', 'DETALLE_CORTES',
+  'ID_TICKET', 'FECHA', 'FECHA_ENTREGA', 'MES', 'CLIENTE', 'CANAL', 'DETALLE_CORTES',
   'KG_TOTALES', 'COSTO_TOTAL', 'SUBTOTAL', 'DESCUENTO', 'TOTAL_TICKET',
   'GANANCIA_NETA', 'ETAPA_MARGEN', 'ESTADO_ENTREGA', 'RETIRADO_LUCAS',
   'MEDIO_PAGO', 'COBRO_EFECTIVO', 'COBRO_DIGITAL', 'MONTO_RECIBIDO',
@@ -126,10 +126,11 @@ function doPost(e) {
       if (ventas.length > 0) {
         const rows = ventas.map(function(v, idx) {
           const r = idx + 2;
-          const formulaSaldo = '=K' + r + '-S' + r;
-          const formulaEstadoPago = '=IF(T' + r + '=0,"Pagó",IF(T' + r + '<0,"A favor","Saldo Pendiente"))';
+          const formulaSaldo = '=L' + r + '-T' + r;
+          const formulaEstadoPago = '=IF(U' + r + '=0,"Pagó",IF(U' + r + '<0,"A favor","Saldo Pendiente"))';
           const detalle = v.detalle_cortes || v.corte || '';
           const itemsJson = Array.isArray(v.items) ? JSON.stringify(v.items) : (v.items_json || '[]');
+          const canal = (String(v.canal || 'Minorista').trim().toLowerCase() === 'mayorista') ? 'Mayorista' : 'Minorista';
 
           return [
             v.id_ticket || v.id || ('TCK-' + r),
@@ -137,6 +138,7 @@ function doPost(e) {
             v.fecha_entrega ? String(v.fecha_entrega).split('T')[0] : (v.fecha ? String(v.fecha).split('T')[0] : ''),
             v.mes || '',
             v.cliente || '',
+            canal,
             detalle,
             Number(v.kg_vendidos) || 0,
             Number(v.costo_total) || 0,
@@ -185,12 +187,15 @@ function doPost(e) {
       const kgTotal = items.reduce(function(a, b) { return a + (Number(b.kg_vendidos) || 0); }, 0);
       const costoTotal = items.reduce(function(a, b) { return a + (Number(b.costo_total) || 0); }, 0);
 
+      const canal = (String(t.canal || 'Minorista').trim().toLowerCase() === 'mayorista') ? 'Mayorista' : 'Minorista';
+
       sheetVentas.getRange(nextRow, 1, 1, VENTAS_HEADERS.length).setValues([[
         t.id_ticket || ('TCK-' + Date.now().toString().slice(-6)),
         fecha,
         t.fecha_entrega || fecha,
         t.mes || '',
         t.cliente || '',
+        canal,
         detalle,
         kgTotal,
         costoTotal,
@@ -205,8 +210,8 @@ function doPost(e) {
         Number(t.cobro_efectivo) || 0,
         Number(t.cobro_digital) || 0,
         Number(t.monto_recibido) || 0,
-        '=K' + nextRow + '-S' + nextRow,
-        '=IF(T' + nextRow + '=0,"Pagó",IF(T' + nextRow + '<0,"A favor","Saldo Pendiente"))',
+        '=L' + nextRow + '-T' + nextRow,
+        '=IF(U' + nextRow + '=0,"Pagó",IF(U' + nextRow + '<0,"A favor","Saldo Pendiente"))',
         t.pago_directo_lucas ? 'SI' : 'NO',
         t.observaciones || '',
         JSON.stringify(items)
@@ -221,10 +226,14 @@ function doPost(e) {
       let sheetCortes = obtenerHoja(ss, ['Cortes de Carne', 'Cortes', 'PRODUCTOS', 'Productos']);
       if (!sheetCortes) {
         sheetCortes = ss.insertSheet('Cortes de Carne');
-        sheetCortes.appendRow(['Corte', 'Costo x Kg (Lucas)', 'Precio x Kg (vta)', 'Ganancia x Kg', 'Notas']);
+        sheetCortes.appendRow(['Corte', 'Costo x Kg (Lucas)', 'Precio x Kg (vta)', 'Ganancia x Kg', 'Notas', 'Precio Mayorista ($/Kg)']);
       }
       const c = payload.corte;
       const data = sheetCortes.getDataRange().getValues();
+      if (data.length > 0 && !data[0][5]) {
+        sheetCortes.getRange(1, 6).setValue('Precio Mayorista ($/Kg)');
+      }
+      const precioMayorista = Number(c.precio_mayorista) || 0;
       let updated = false;
 
       for (let i = 1; i < data.length; i++) {
@@ -233,12 +242,13 @@ function doPost(e) {
           sheetCortes.getRange(i + 1, 3).setValue(Number(c.precio_kg));
           sheetCortes.getRange(i + 1, 4).setValue(Number(c.precio_kg) - Number(c.costo_kg));
           if (c.notas !== undefined) sheetCortes.getRange(i + 1, 5).setValue(c.notas);
+          sheetCortes.getRange(i + 1, 6).setValue(precioMayorista);
           updated = true;
           break;
         }
       }
       if (!updated) {
-        sheetCortes.appendRow([c.corte, Number(c.costo_kg), Number(c.precio_kg), Number(c.precio_kg) - Number(c.costo_kg), c.notas || '']);
+        sheetCortes.appendRow([c.corte, Number(c.costo_kg), Number(c.precio_kg), Number(c.precio_kg) - Number(c.costo_kg), c.notas || '', precioMayorista]);
       }
       return ContentService.createTextOutput(JSON.stringify({ status: 'success', message: 'Corte guardado en planilla' }))
         .setMimeType(ContentService.MimeType.JSON);
@@ -249,23 +259,28 @@ function doPost(e) {
       let sheetCli = obtenerHoja(ss, ['Clientes', 'CLIENTES', 'cta cte clientes']);
       if (!sheetCli) {
         sheetCli = ss.insertSheet('Clientes');
-        sheetCli.appendRow(['Cliente', 'Teléfono / Contacto', 'Domicilio', 'Notas']);
+        sheetCli.appendRow(['Cliente', 'Teléfono / Contacto', 'Domicilio', 'Notas', 'Tipo']);
       }
       const cli = payload.cliente;
       const data = sheetCli.getDataRange().getValues();
+      if (data.length > 0 && !data[0][4]) {
+        sheetCli.getRange(1, 5).setValue('Tipo');
+      }
+      const tipoCli = (String(cli.tipo || 'Minorista').trim().toLowerCase() === 'mayorista') ? 'Mayorista' : 'Minorista';
       let updated = false;
 
       for (let i = 1; i < data.length; i++) {
         if (String(data[i][0]).trim().toLowerCase() === String(cli.nombre).trim().toLowerCase()) {
-          if (cli.telefono) sheetCli.getRange(i + 1, 2).setValue(cli.telefono);
-          if (cli.domicilio) sheetCli.getRange(i + 1, 3).setValue(cli.domicilio);
-          if (cli.notas) sheetCli.getRange(i + 1, 4).setValue(cli.notas);
+          if (cli.telefono !== undefined) sheetCli.getRange(i + 1, 2).setValue(cli.telefono);
+          if (cli.domicilio !== undefined) sheetCli.getRange(i + 1, 3).setValue(cli.domicilio);
+          if (cli.notas !== undefined) sheetCli.getRange(i + 1, 4).setValue(cli.notas);
+          sheetCli.getRange(i + 1, 5).setValue(tipoCli);
           updated = true;
           break;
         }
       }
       if (!updated) {
-        sheetCli.appendRow([cli.nombre, cli.telefono || '', cli.domicilio || '', cli.notas || '']);
+        sheetCli.appendRow([cli.nombre, cli.telefono || '', cli.domicilio || '', cli.notas || '', tipoCli]);
       }
       return ContentService.createTextOutput(JSON.stringify({ status: 'success', message: 'Cliente guardado en planilla' }))
         .setMimeType(ContentService.MimeType.JSON);
@@ -334,11 +349,13 @@ function leerCortesComoJSON(sheet) {
     if (!corte) continue;
     const costo = Number(obj.costo_x_kg || obj.costo_kg || obj['costo_x_kg_(lucas)'] || row[1] || 0);
     const precio = Number(obj.precio_x_kg || obj.precio_kg || obj['precio_x_kg_(vta)'] || row[2] || 0);
+    const precioMayorista = Number(obj['precio_mayorista_($_kg)'] || obj.precio_mayorista || obj.mayorista || obj.precio_mayorista_kg || row[5] || 0);
     list.push({
       id: String(i),
       corte: String(corte).trim(),
       costo_kg: costo,
       precio_kg: precio,
+      precio_mayorista: precioMayorista,
       ganancia_kg: Number(obj.ganancia_x_kg || obj.ganancia_kg || row[3] || 0) || (precio - costo),
       notas: obj.notas || ''
     });
@@ -364,13 +381,15 @@ function leerClientesComoJSON(sheet) {
     const nombre = obj.cliente || obj.nombre || row[0] || '';
     if (!nombre) continue;
     const tel = String(obj.teléfono_contacto || obj['teléfono_/_contacto'] || obj.telefono || row[1] || '');
+    const tipoRaw = String(obj.tipo || obj.canal || row[4] || 'Minorista').trim().toLowerCase();
     list.push({
       id: String(i),
       nombre: String(nombre).trim(),
       telefono: tel,
       telefono_whatsapp: tel.replace(/[^0-9]/g, ''),
       domicilio: String(obj.domicilio || row[2] || '').trim(),
-      notas: String(obj.notas || row[3] || '').trim()
+      notas: String(obj.notas || row[3] || '').trim(),
+      tipo: tipoRaw === 'mayorista' ? 'Mayorista' : 'Minorista'
     });
   }
   return list;
@@ -421,6 +440,7 @@ function leerVentasComoJSON(sheet) {
       fecha_entrega: fechaEntrega,
       mes: String(obj.mes || ''),
       cliente: String(obj.cliente || '').trim(),
+      canal: String(obj.canal || 'Minorista').trim().toLowerCase() === 'mayorista' ? 'Mayorista' : 'Minorista',
       detalle_cortes: String(obj.detalle_cortes || obj.corte || ''),
       corte: String(obj.corte || obj.detalle_cortes || '').trim(),
       kg_vendidos: Number(obj.kg_totales || obj.kg_vendidos || 0),

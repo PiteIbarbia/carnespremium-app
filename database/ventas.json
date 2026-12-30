@@ -6,6 +6,7 @@
     "fecha_entrega": "2026-12-04",
     "mes": "Diciembre",
     "cliente": "Isabel Lopez Lacarrere",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita de Cuadril",
@@ -46,6 +47,7 @@
     "fecha_entrega": "2026-12-04",
     "mes": "Diciembre",
     "cliente": "Inés Grau",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -122,6 +124,7 @@
     "fecha_entrega": "2026-12-04",
     "mes": "Diciembre",
     "cliente": "Santi Perrota",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -171,6 +174,7 @@
     "fecha_entrega": "2026-12-02",
     "mes": "Diciembre",
     "cliente": "Laura Igarzabal",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -211,6 +215,7 @@
     "fecha_entrega": "2026-12-02",
     "mes": "Diciembre",
     "cliente": "Carola Alfonzo",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -260,6 +265,7 @@
     "fecha_entrega": "2026-12-02",
     "mes": "Diciembre",
     "cliente": "Jime Gonzalez Mathys",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -309,6 +315,7 @@
     "fecha_entrega": "2026-12-02",
     "mes": "Diciembre",
     "cliente": "Tomi Suarez",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -358,6 +365,7 @@
     "fecha_entrega": "2026-11-17",
     "mes": "Noviembre",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -407,6 +415,7 @@
     "fecha_entrega": "2026-11-17",
     "mes": "Noviembre",
     "cliente": "Matias Sonzini",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita de Cuadril",
@@ -447,6 +456,7 @@
     "fecha_entrega": "2026-11-17",
     "mes": "Noviembre",
     "cliente": "Lucia Fernandez",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -505,6 +515,7 @@
     "fecha_entrega": "2026-10-14",
     "mes": "Octubre",
     "cliente": "Mati Sonzini",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -545,6 +556,7 @@
     "fecha_entrega": "2026-10-14",
     "mes": "Octubre",
     "cliente": "Bettina",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -594,6 +606,7 @@
     "fecha_entrega": "2026-10-13",
     "mes": "Octubre",
     "cliente": "Lucia Fernandez",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -643,6 +656,7 @@
     "fecha_entrega": "2026-10-13",
     "mes": "Octubre",
     "cliente": "Adela Igarzabal",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -683,6 +697,7 @@
     "fecha_entrega": "2026-10-13",
     "mes": "Octubre",
     "cliente": "Santi Breide",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -723,6 +738,7 @@
     "fecha_entrega": "2026-10-13",
     "mes": "Octubre",
     "cliente": "Carola",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -772,6 +788,7 @@
     "fecha_entrega": "2026-10-09",
     "mes": "Octubre",
     "cliente": "Marcos Bruno",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -821,6 +838,7 @@
     "fecha_entrega": "2026-10-08",
     "mes": "Octubre",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -861,6 +879,7 @@
     "fecha_entrega": "2026-10-08",
     "mes": "Octubre",
     "cliente": "Matias Sonzini",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -910,6 +929,7 @@
     "fecha_entrega": "2026-10-07",
     "mes": "Octubre",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -950,6 +970,7 @@
     "fecha_entrega": "2026-10-07",
     "mes": "Octubre",
     "cliente": "Laura Guidi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -990,6 +1011,7 @@
     "fecha_entrega": "2026-10-07",
     "mes": "Octubre",
     "cliente": "Lucia Fernandez",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -1030,6 +1052,7 @@
     "fecha_entrega": "2026-10-07",
     "mes": "Octubre",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -1079,6 +1102,7 @@
     "fecha_entrega": "2026-10-02",
     "mes": "Octubre",
     "cliente": "Santi Breide",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -1119,6 +1143,7 @@
     "fecha_entrega": "2026-09-29",
     "mes": "Septiembre",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -1168,6 +1193,7 @@
     "fecha_entrega": "2026-09-29",
     "mes": "Septiembre",
     "cliente": "Lucia Fernandez",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -1217,6 +1243,7 @@
     "fecha_entrega": "2026-09-28",
     "mes": "Septiembre",
     "cliente": "Fernando Zambra",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -1257,6 +1284,7 @@
     "fecha_entrega": "2026-09-25",
     "mes": "Septiembre",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -1306,6 +1334,7 @@
     "fecha_entrega": "2026-09-24",
     "mes": "Septiembre",
     "cliente": "Fernando Zambra",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -1346,6 +1375,7 @@
     "fecha_entrega": "2026-09-22",
     "mes": "Septiembre",
     "cliente": "Pato O'Reilly",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -1386,6 +1416,7 @@
     "fecha_entrega": "2026-09-17",
     "mes": "Septiembre",
     "cliente": "JuanMa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -1426,6 +1457,7 @@
     "fecha_entrega": "2026-09-17",
     "mes": "Septiembre",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -1475,6 +1507,7 @@
     "fecha_entrega": "2026-09-16",
     "mes": "Septiembre",
     "cliente": "Carola",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -1524,6 +1557,7 @@
     "fecha_entrega": "2026-09-15",
     "mes": "Septiembre",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch Fraccionado",
@@ -1564,6 +1598,7 @@
     "fecha_entrega": "2026-09-15",
     "mes": "Septiembre",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -1622,6 +1657,7 @@
     "fecha_entrega": "2026-09-15",
     "mes": "Septiembre",
     "cliente": "Agustin Reichart",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -1662,6 +1698,7 @@
     "fecha_entrega": "2026-09-15",
     "mes": "Septiembre",
     "cliente": "Santiago Reichart",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto",
@@ -1711,6 +1748,7 @@
     "fecha_entrega": "2026-09-15",
     "mes": "Septiembre",
     "cliente": "Tomas Koch",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -1769,6 +1807,7 @@
     "fecha_entrega": "2026-09-15",
     "mes": "Septiembre",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -1818,6 +1857,7 @@
     "fecha_entrega": "2026-09-11",
     "mes": "Septiembre",
     "cliente": "Laura Igarzabal",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -1867,6 +1907,7 @@
     "fecha_entrega": "2026-09-11",
     "mes": "Septiembre",
     "cliente": "JuanMa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -1907,6 +1948,7 @@
     "fecha_entrega": "2026-09-09",
     "mes": "Septiembre",
     "cliente": "Santi Breide",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -1956,6 +1998,7 @@
     "fecha_entrega": "2026-09-09",
     "mes": "Septiembre",
     "cliente": "Francisco Vazquez",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Chorizo",
@@ -1996,6 +2039,7 @@
     "fecha_entrega": "2026-09-05",
     "mes": "Septiembre",
     "cliente": "Amparo Nogueira",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -2036,6 +2080,7 @@
     "fecha_entrega": "2026-09-03",
     "mes": "Septiembre",
     "cliente": "Jorge Galache",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -2085,6 +2130,7 @@
     "fecha_entrega": "2026-09-03",
     "mes": "Septiembre",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -2125,6 +2171,7 @@
     "fecha_entrega": "2026-09-03",
     "mes": "Septiembre",
     "cliente": "Peter",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -2201,6 +2248,7 @@
     "fecha_entrega": "2026-09-02",
     "mes": "Septiembre",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -2241,6 +2289,7 @@
     "fecha_entrega": "2026-09-02",
     "mes": "Septiembre",
     "cliente": "Ana del Pino",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga sin Tapa",
@@ -2281,6 +2330,7 @@
     "fecha_entrega": "2026-09-02",
     "mes": "Septiembre",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -2321,6 +2371,7 @@
     "fecha_entrega": "2026-09-02",
     "mes": "Septiembre",
     "cliente": "Tomi Suarez",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -2388,6 +2439,7 @@
     "fecha_entrega": "2026-09-01",
     "mes": "Septiembre",
     "cliente": "Tomi Rivero",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -2428,6 +2480,7 @@
     "fecha_entrega": "2026-08-27",
     "mes": "Agosto",
     "cliente": "Laura Guidi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -2468,6 +2521,7 @@
     "fecha_entrega": "2026-08-26",
     "mes": "Agosto",
     "cliente": "Santiago Reichart",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -2526,6 +2580,7 @@
     "fecha_entrega": "2026-08-26",
     "mes": "Agosto",
     "cliente": "Joaquin Reichart",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -2575,6 +2630,7 @@
     "fecha_entrega": "2026-08-26",
     "mes": "Agosto",
     "cliente": "Tomi Rivero",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -2615,6 +2671,7 @@
     "fecha_entrega": "2026-08-25",
     "mes": "Agosto",
     "cliente": "Sole Ezcurra",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -2655,6 +2712,7 @@
     "fecha_entrega": "2026-08-24",
     "mes": "Agosto",
     "cliente": "Santi Perrota",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -2713,6 +2771,7 @@
     "fecha_entrega": "2026-08-24",
     "mes": "Agosto",
     "cliente": "Ana del Pino",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -2753,6 +2812,7 @@
     "fecha_entrega": "2026-08-24",
     "mes": "Agosto",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -2793,6 +2853,7 @@
     "fecha_entrega": "2026-08-24",
     "mes": "Agosto",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -2833,6 +2894,7 @@
     "fecha_entrega": "2026-08-24",
     "mes": "Agosto",
     "cliente": "Laura Guidi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -2873,6 +2935,7 @@
     "fecha_entrega": "2026-08-18",
     "mes": "Agosto",
     "cliente": "Cristina Igarzabal",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -2922,6 +2985,7 @@
     "fecha_entrega": "2026-08-14",
     "mes": "Agosto",
     "cliente": "Tomi Rivero",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -2971,6 +3035,7 @@
     "fecha_entrega": "2026-08-14",
     "mes": "Agosto",
     "cliente": "Matias Sonzini",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -3020,6 +3085,7 @@
     "fecha_entrega": "2026-08-14",
     "mes": "Agosto",
     "cliente": "Agustin Breide",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -3078,6 +3144,7 @@
     "fecha_entrega": "2026-08-13",
     "mes": "Agosto",
     "cliente": "Sole Ezcurra",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -3127,6 +3194,7 @@
     "fecha_entrega": "2026-08-12",
     "mes": "Agosto",
     "cliente": "Marcos Bruno",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -3176,6 +3244,7 @@
     "fecha_entrega": "2026-08-12",
     "mes": "Agosto",
     "cliente": "Bettina",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -3225,6 +3294,7 @@
     "fecha_entrega": "2026-08-12",
     "mes": "Agosto",
     "cliente": "Laura Guidi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -3265,6 +3335,7 @@
     "fecha_entrega": "2026-08-12",
     "mes": "Agosto",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -3305,6 +3376,7 @@
     "fecha_entrega": "2026-08-12",
     "mes": "Agosto",
     "cliente": "Carola",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -3345,6 +3417,7 @@
     "fecha_entrega": "2026-08-12",
     "mes": "Agosto",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -3385,6 +3458,7 @@
     "fecha_entrega": "2026-08-12",
     "mes": "Agosto",
     "cliente": "Tomi Rivero",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -3425,6 +3499,7 @@
     "fecha_entrega": "2026-08-10",
     "mes": "Agosto",
     "cliente": "Laura Igarzabal",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -3465,6 +3540,7 @@
     "fecha_entrega": "2026-08-10",
     "mes": "Agosto",
     "cliente": "Maria Aramburu",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -3523,6 +3599,7 @@
     "fecha_entrega": "2026-08-06",
     "mes": "Agosto",
     "cliente": "Santi Breide",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -3563,6 +3640,7 @@
     "fecha_entrega": "2026-08-06",
     "mes": "Agosto",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -3603,6 +3681,7 @@
     "fecha_entrega": "2026-07-31",
     "mes": "Julio",
     "cliente": "JuanMa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -3643,6 +3722,7 @@
     "fecha_entrega": "2026-07-31",
     "mes": "Julio",
     "cliente": "Nacho Gabancho",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Chorizo",
@@ -3692,6 +3772,7 @@
     "fecha_entrega": "2026-07-30",
     "mes": "Julio",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -3732,6 +3813,7 @@
     "fecha_entrega": "2026-07-30",
     "mes": "Julio",
     "cliente": "Agustin",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -3781,6 +3863,7 @@
     "fecha_entrega": "2026-07-30",
     "mes": "Julio",
     "cliente": "Gaston",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -3821,6 +3904,7 @@
     "fecha_entrega": "2026-07-29",
     "mes": "Julio",
     "cliente": "Carola",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -3870,6 +3954,7 @@
     "fecha_entrega": "2026-07-29",
     "mes": "Julio",
     "cliente": "Tomas Koch",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -3919,6 +4004,7 @@
     "fecha_entrega": "2026-07-23",
     "mes": "Julio",
     "cliente": "Tomi Suarez",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -3968,6 +4054,7 @@
     "fecha_entrega": "2026-07-23",
     "mes": "Julio",
     "cliente": "Ezequiel",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -4017,6 +4104,7 @@
     "fecha_entrega": "2026-07-23",
     "mes": "Julio",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -4057,6 +4145,7 @@
     "fecha_entrega": "2026-07-23",
     "mes": "Julio",
     "cliente": "Peter",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -4124,6 +4213,7 @@
     "fecha_entrega": "2026-07-23",
     "mes": "Julio",
     "cliente": "Lourdes",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga sin Tapa",
@@ -4164,6 +4254,7 @@
     "fecha_entrega": "2026-07-17",
     "mes": "Julio",
     "cliente": "Fernando Zambra",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -4204,6 +4295,7 @@
     "fecha_entrega": "2026-07-17",
     "mes": "Julio",
     "cliente": "Jaime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -4244,6 +4336,7 @@
     "fecha_entrega": "2026-07-17",
     "mes": "Julio",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -4284,6 +4377,7 @@
     "fecha_entrega": "2026-07-16",
     "mes": "Julio",
     "cliente": "Santi Perrota",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -4342,6 +4436,7 @@
     "fecha_entrega": "2026-07-16",
     "mes": "Julio",
     "cliente": "JuanMa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -4382,6 +4477,7 @@
     "fecha_entrega": "2026-07-14",
     "mes": "Julio",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -4422,6 +4518,7 @@
     "fecha_entrega": "2026-07-14",
     "mes": "Julio",
     "cliente": "Sole Ezcurra",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -4471,6 +4568,7 @@
     "fecha_entrega": "2026-07-13",
     "mes": "Julio",
     "cliente": "Amparo Nogueira",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -4511,6 +4609,7 @@
     "fecha_entrega": "2026-07-13",
     "mes": "Julio",
     "cliente": "Laura Guidi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -4551,6 +4650,7 @@
     "fecha_entrega": "2026-07-13",
     "mes": "Julio",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -4600,6 +4700,7 @@
     "fecha_entrega": "2026-07-13",
     "mes": "Julio",
     "cliente": "Nacho Gabancho",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -4649,6 +4750,7 @@
     "fecha_entrega": "2026-07-10",
     "mes": "Julio",
     "cliente": "Ramón",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto",
@@ -4698,6 +4800,7 @@
     "fecha_entrega": "2026-07-09",
     "mes": "Julio",
     "cliente": "Ezequiel Cardoni",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -4738,6 +4841,7 @@
     "fecha_entrega": "2026-07-09",
     "mes": "Julio",
     "cliente": "Nacho Gabancho",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -4778,6 +4882,7 @@
     "fecha_entrega": "2026-07-09",
     "mes": "Julio",
     "cliente": "Jaime Lorenzo",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -4818,6 +4923,7 @@
     "fecha_entrega": "2026-07-08",
     "mes": "Julio",
     "cliente": "Tomi Rivero",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -4858,6 +4964,7 @@
     "fecha_entrega": "2026-07-07",
     "mes": "Julio",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -4907,6 +5014,7 @@
     "fecha_entrega": "2026-07-07",
     "mes": "Julio",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -4947,6 +5055,7 @@
     "fecha_entrega": "2026-07-07",
     "mes": "Julio",
     "cliente": "Tomas Koch",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -5005,6 +5114,7 @@
     "fecha_entrega": "2026-07-07",
     "mes": "Julio",
     "cliente": "Pato O'Reilly",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -5045,6 +5155,7 @@
     "fecha_entrega": "2026-07-06",
     "mes": "Julio",
     "cliente": "Santi Breide",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -5103,6 +5214,7 @@
     "fecha_entrega": "2026-07-01",
     "mes": "Julio",
     "cliente": "Pato O'Reilly",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -5161,6 +5273,7 @@
     "fecha_entrega": "2026-06-30",
     "mes": "Junio",
     "cliente": "Carola",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -5201,6 +5314,7 @@
     "fecha_entrega": "2026-06-30",
     "mes": "Junio",
     "cliente": "Ale Silveyra",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -5241,6 +5355,7 @@
     "fecha_entrega": "2026-06-30",
     "mes": "Junio",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -5281,6 +5396,7 @@
     "fecha_entrega": "2026-06-29",
     "mes": "Junio",
     "cliente": "Rochi Melazza",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -5330,6 +5446,7 @@
     "fecha_entrega": "2026-06-29",
     "mes": "Junio",
     "cliente": "Laura Guidi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -5370,6 +5487,7 @@
     "fecha_entrega": "2026-06-25",
     "mes": "Junio",
     "cliente": "Diego Gonzalez Bonorino",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -5428,6 +5546,7 @@
     "fecha_entrega": "2026-06-24",
     "mes": "Junio",
     "cliente": "JuanMa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -5468,6 +5587,7 @@
     "fecha_entrega": "2026-06-23",
     "mes": "Junio",
     "cliente": "Cristina Igarzabal",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -5526,6 +5646,7 @@
     "fecha_entrega": "2026-06-23",
     "mes": "Junio",
     "cliente": "Peter",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -5584,6 +5705,7 @@
     "fecha_entrega": "2026-06-23",
     "mes": "Junio",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -5633,6 +5755,7 @@
     "fecha_entrega": "2026-06-23",
     "mes": "Junio",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -5673,6 +5796,7 @@
     "fecha_entrega": "2026-06-23",
     "mes": "Junio",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -5722,6 +5846,7 @@
     "fecha_entrega": "2026-06-23",
     "mes": "Junio",
     "cliente": "Joaquin Reichart",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -5762,6 +5887,7 @@
     "fecha_entrega": "2026-06-19",
     "mes": "Junio",
     "cliente": "Carola",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -5811,6 +5937,7 @@
     "fecha_entrega": "2026-06-19",
     "mes": "Junio",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -5860,6 +5987,7 @@
     "fecha_entrega": "2026-06-19",
     "mes": "Junio",
     "cliente": "Pato O'Reilly",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -5909,6 +6037,7 @@
     "fecha_entrega": "2026-06-17",
     "mes": "Junio",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -5949,6 +6078,7 @@
     "fecha_entrega": "2026-06-17",
     "mes": "Junio",
     "cliente": "Matias Sonzini",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -5989,6 +6119,7 @@
     "fecha_entrega": "2026-06-17",
     "mes": "Junio",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -6038,6 +6169,7 @@
     "fecha_entrega": "2026-06-16",
     "mes": "Junio",
     "cliente": "Matias de Blasi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -6078,6 +6210,7 @@
     "fecha_entrega": "2026-06-16",
     "mes": "Junio",
     "cliente": "Jaime Lorenzo",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -6118,6 +6251,7 @@
     "fecha_entrega": "2026-06-16",
     "mes": "Junio",
     "cliente": "Joaquin Reichart",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -6167,6 +6301,7 @@
     "fecha_entrega": "2026-06-16",
     "mes": "Junio",
     "cliente": "Tomi Suarez",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga Feteada",
@@ -6225,6 +6360,7 @@
     "fecha_entrega": "2026-06-12",
     "mes": "Junio",
     "cliente": "Juanito",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -6265,6 +6401,7 @@
     "fecha_entrega": "2026-06-12",
     "mes": "Junio",
     "cliente": "Carlos Rivero",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picada especial",
@@ -6323,6 +6460,7 @@
     "fecha_entrega": "2026-06-12",
     "mes": "Junio",
     "cliente": "Laura",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -6372,6 +6510,7 @@
     "fecha_entrega": "2026-06-11",
     "mes": "Junio",
     "cliente": "Bettina",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -6430,6 +6569,7 @@
     "fecha_entrega": "2026-06-11",
     "mes": "Junio",
     "cliente": "Adela",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga sin Tapa",
@@ -6470,6 +6610,7 @@
     "fecha_entrega": "2026-06-11",
     "mes": "Junio",
     "cliente": "Breide",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -6519,6 +6660,7 @@
     "fecha_entrega": "2026-06-11",
     "mes": "Junio",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -6559,6 +6701,7 @@
     "fecha_entrega": "2026-06-10",
     "mes": "Junio",
     "cliente": "Delia",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto",
@@ -6617,6 +6760,7 @@
     "fecha_entrega": "2026-06-10",
     "mes": "Junio",
     "cliente": "Fernando Zambra",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -6666,6 +6810,7 @@
     "fecha_entrega": "2026-06-09",
     "mes": "Junio",
     "cliente": "Matias",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -6706,6 +6851,7 @@
     "fecha_entrega": "2026-06-09",
     "mes": "Junio",
     "cliente": "Maria Eizayaga",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -6746,6 +6892,7 @@
     "fecha_entrega": "2026-06-09",
     "mes": "Junio",
     "cliente": "Laura Costu",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -6786,6 +6933,7 @@
     "fecha_entrega": "2026-06-09",
     "mes": "Junio",
     "cliente": "Zurdo",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -6826,6 +6974,7 @@
     "fecha_entrega": "2026-06-05",
     "mes": "Junio",
     "cliente": "Patricio Cabrini",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -6866,6 +7015,7 @@
     "fecha_entrega": "2026-06-05",
     "mes": "Junio",
     "cliente": "Tomas Koch",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -6924,6 +7074,7 @@
     "fecha_entrega": "2026-06-05",
     "mes": "Junio",
     "cliente": "Zurdo",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -6982,6 +7133,7 @@
     "fecha_entrega": "2026-06-04",
     "mes": "Junio",
     "cliente": "Breide",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -7022,6 +7174,7 @@
     "fecha_entrega": "2026-06-04",
     "mes": "Junio",
     "cliente": "Ezequiel",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -7089,6 +7242,7 @@
     "fecha_entrega": "2026-06-04",
     "mes": "Junio",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -7129,6 +7283,7 @@
     "fecha_entrega": "2026-06-04",
     "mes": "Junio",
     "cliente": "Matias Ureta",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -7187,6 +7342,7 @@
     "fecha_entrega": "2026-06-03",
     "mes": "Junio",
     "cliente": "Delia",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -7236,6 +7392,7 @@
     "fecha_entrega": "2026-06-03",
     "mes": "Junio",
     "cliente": "Ale S",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -7294,6 +7451,7 @@
     "fecha_entrega": "2026-06-02",
     "mes": "Junio",
     "cliente": "Lourdes",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto",
@@ -7334,6 +7492,7 @@
     "fecha_entrega": "2026-06-02",
     "mes": "Junio",
     "cliente": "Laura Costu",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto Feteado",
@@ -7374,6 +7533,7 @@
     "fecha_entrega": "2026-06-02",
     "mes": "Junio",
     "cliente": "Adela",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto",
@@ -7414,6 +7574,7 @@
     "fecha_entrega": "2026-06-01",
     "mes": "Junio",
     "cliente": "Rodolfo Melazza",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -7454,6 +7615,7 @@
     "fecha_entrega": "2026-06-01",
     "mes": "Junio",
     "cliente": "Diego",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -7503,6 +7665,7 @@
     "fecha_entrega": "2026-05-28",
     "mes": "Mayo",
     "cliente": "Juan S",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -7552,6 +7715,7 @@
     "fecha_entrega": "2026-05-28",
     "mes": "Mayo",
     "cliente": "Ana del Pino",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga sin Tapa",
@@ -7592,6 +7756,7 @@
     "fecha_entrega": "2026-05-28",
     "mes": "Mayo",
     "cliente": "Ines",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -7632,6 +7797,7 @@
     "fecha_entrega": "2026-05-28",
     "mes": "Mayo",
     "cliente": "Rochi Melazza",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -7690,6 +7856,7 @@
     "fecha_entrega": "2026-05-28",
     "mes": "Mayo",
     "cliente": "Laura",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -7739,6 +7906,7 @@
     "fecha_entrega": "2026-05-27",
     "mes": "Mayo",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -7788,6 +7956,7 @@
     "fecha_entrega": "2026-05-27",
     "mes": "Mayo",
     "cliente": "Delia",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga sin Tapa",
@@ -7828,6 +7997,7 @@
     "fecha_entrega": "2026-05-27",
     "mes": "Mayo",
     "cliente": "Lourdes",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Nalga sin Tapa",
@@ -7868,6 +8038,7 @@
     "fecha_entrega": "2026-05-27",
     "mes": "Mayo",
     "cliente": "Matias de Blasi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -7917,6 +8088,7 @@
     "fecha_entrega": "2026-05-26",
     "mes": "Mayo",
     "cliente": "Gaston",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -7966,6 +8138,7 @@
     "fecha_entrega": "2026-05-23",
     "mes": "Mayo",
     "cliente": "Carola",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Peceto",
@@ -8006,6 +8179,7 @@
     "fecha_entrega": "2026-05-22",
     "mes": "Mayo",
     "cliente": "Breide",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -8046,6 +8220,7 @@
     "fecha_entrega": "2026-05-22",
     "mes": "Mayo",
     "cliente": "Tomi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -8086,6 +8261,7 @@
     "fecha_entrega": "2026-05-22",
     "mes": "Mayo",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -8135,6 +8311,7 @@
     "fecha_entrega": "2026-05-22",
     "mes": "Mayo",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -8175,6 +8352,7 @@
     "fecha_entrega": "2026-05-21",
     "mes": "Mayo",
     "cliente": "Rodillo",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -8215,6 +8393,7 @@
     "fecha_entrega": "2026-05-21",
     "mes": "Mayo",
     "cliente": "Matias",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -8255,6 +8434,7 @@
     "fecha_entrega": "2026-05-21",
     "mes": "Mayo",
     "cliente": "Adela",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -8304,6 +8484,7 @@
     "fecha_entrega": "2026-05-20",
     "mes": "Mayo",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -8344,6 +8525,7 @@
     "fecha_entrega": "2026-05-20",
     "mes": "Mayo",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -8384,6 +8566,7 @@
     "fecha_entrega": "2026-05-20",
     "mes": "Mayo",
     "cliente": "Zurdo",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -8433,6 +8616,7 @@
     "fecha_entrega": "2026-05-19",
     "mes": "Mayo",
     "cliente": "Mariano",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -8491,6 +8675,7 @@
     "fecha_entrega": "2026-05-19",
     "mes": "Mayo",
     "cliente": "Matias de Blasi",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -8540,6 +8725,7 @@
     "fecha_entrega": "2026-05-16",
     "mes": "Mayo",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -8580,6 +8766,7 @@
     "fecha_entrega": "2026-05-15",
     "mes": "Mayo",
     "cliente": "Carlos Rivero",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -8638,6 +8825,7 @@
     "fecha_entrega": "2026-05-14",
     "mes": "Mayo",
     "cliente": "Peter",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -8696,6 +8884,7 @@
     "fecha_entrega": "2026-05-14",
     "mes": "Mayo",
     "cliente": "JuanMa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Bife Ch",
@@ -8736,6 +8925,7 @@
     "fecha_entrega": "2026-05-13",
     "mes": "Mayo",
     "cliente": "Tomi Rivero",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -8776,6 +8966,7 @@
     "fecha_entrega": "2026-05-13",
     "mes": "Mayo",
     "cliente": "Mariano",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -8825,6 +9016,7 @@
     "fecha_entrega": "2026-05-12",
     "mes": "Mayo",
     "cliente": "Jime",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Lomo",
@@ -8865,6 +9057,7 @@
     "fecha_entrega": "2026-05-11",
     "mes": "Mayo",
     "cliente": "Sonia",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -8914,6 +9107,7 @@
     "fecha_entrega": "2026-05-11",
     "mes": "Mayo",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -8954,6 +9148,7 @@
     "fecha_entrega": "2026-05-11",
     "mes": "Mayo",
     "cliente": "Laura",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -8994,6 +9189,7 @@
     "fecha_entrega": "2026-05-07",
     "mes": "Mayo",
     "cliente": "Tomi Rivero",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -9034,6 +9230,7 @@
     "fecha_entrega": "2026-05-07",
     "mes": "Mayo",
     "cliente": "Ale S",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Vacio",
@@ -9083,6 +9280,7 @@
     "fecha_entrega": "2026-04-30",
     "mes": "Abril",
     "cliente": "Isa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -9123,6 +9321,7 @@
     "fecha_entrega": "2026-04-29",
     "mes": "Abril",
     "cliente": "Annette",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",
@@ -9163,6 +9362,7 @@
     "fecha_entrega": "2026-04-27",
     "mes": "Abril",
     "cliente": "Muncha",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Picaña",
@@ -9203,6 +9403,7 @@
     "fecha_entrega": "2026-04-26",
     "mes": "Abril",
     "cliente": "JuanMa",
+    "canal": "Minorista",
     "items": [
       {
         "corte": "Colita",

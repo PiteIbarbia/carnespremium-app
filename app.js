@@ -216,9 +216,11 @@ function normalizeClient(c) {
   const nombre = (c.cliente || c.nombre || '').trim();
   const tel = String(c.teléfono_contacto || c.telefono_contacto || c.teléfono || c.telefono || '');
   const cleanTel = tel.replace(/[^0-9]/g, '');
+  const tipoRaw = (c.tipo || c.tipo_cliente || c.canal || 'Minorista').toString().trim().toLowerCase();
   return {
     id: String(c.id || Date.now() + Math.random()),
     nombre,
+    tipo: tipoRaw === 'mayorista' ? 'Mayorista' : 'Minorista',
     telefono: tel,
     telefono_whatsapp: cleanTel,
     domicilio: (c.domicilio || c.dirección || c.direccion || '').trim(),
@@ -230,12 +232,14 @@ function normalizeClient(c) {
 function normalizeProduct(p) {
   const costo = Number(p.costo_kg || p.costo_x_kg || p['costo_x_kg_(lucas)'] || p.costo || 0);
   const precio = Number(p.precio_kg || p.precio_x_kg || p['precio_x_kg_(vta)'] || p.precio || 0);
+  const precioMayorista = Number(p.precio_mayorista || p.mayorista || p['precio_mayorista_($/kg)'] || p.precio_mayorista_kg || 0);
   const ganancia = Number(p.ganancia_kg || p.ganancia_x_kg || 0) || (precio - costo);
   return {
     id: String(p.id || p.corte || Date.now() + Math.random()),
     corte: (p.corte || p.producto || p.nombre || '').trim(),
     costo_kg: costo,
     precio_kg: precio,
+    precio_mayorista: precioMayorista,
     ganancia_kg: ganancia,
     notas: p.notas || ''
   };
@@ -345,6 +349,7 @@ function normalizeSingleTicket(t) {
     margen_bruto: margenBruto,
     ganancia_neta: gananciaNeta,
     etapa_margen: t.etapa_margen || (fecha <= '2026-06-22' ? '50% Compartida' : '100% Directa'),
+    canal: ((t.canal || 'Minorista').toString().trim().toLowerCase() === 'mayorista') ? 'Mayorista' : 'Minorista',
     estado_entrega: estadoEntrega,
     retirado_lucas: retiradoLucas,
     pago_directo_lucas: pagoDirectoLucas,
@@ -504,15 +509,34 @@ function saveLocalData() {
 // ====================================================================
 // 3. SELECTORES & FILTROS
 // ====================================================================
-function populateProductSelects() {
+function getProductPriceByCanal(prod, canal = 'Minorista') {
+  if (!prod) return 0;
+  if (canal === 'Mayorista' && Number(prod.precio_mayorista) > 0) {
+    return Number(prod.precio_mayorista);
+  }
+  return Number(prod.precio_kg) || 0;
+}
+
+function populateProductSelects(canal = null) {
   const tbAddCorte = document.getElementById('tbAddCorte');
   const offerSelect = document.getElementById('offerCut');
+  const activeCanal = canal || (document.getElementById('tbCanal')?.value || 'Minorista');
 
-  const optionsHtml = '<option value="">Seleccionar corte...</option>' +
-    AppState.productos.map(p => `<option value="${p.corte}">${p.corte} ($ ${Number(p.precio_kg).toLocaleString('es-AR')}/Kg)</option>`).join('');
+  if (tbAddCorte) {
+    const prevVal = tbAddCorte.value;
+    tbAddCorte.innerHTML = '<option value="">Seleccionar corte...</option>' +
+      AppState.productos.map(p => {
+        const pVal = getProductPriceByCanal(p, activeCanal);
+        const tag = (activeCanal === 'Mayorista' && Number(p.precio_mayorista) > 0) ? ' May.' : '';
+        return `<option value="${p.corte}">${p.corte} ($ ${Number(pVal).toLocaleString('es-AR')}/Kg${tag})</option>`;
+      }).join('');
+    if (prevVal) tbAddCorte.value = prevVal;
+  }
 
-  if (tbAddCorte) tbAddCorte.innerHTML = optionsHtml;
-  if (offerSelect) offerSelect.innerHTML = optionsHtml;
+  if (offerSelect) {
+    offerSelect.innerHTML = '<option value="">Seleccionar corte...</option>' +
+      AppState.productos.map(p => `<option value="${p.corte}">${p.corte} ($ ${Number(p.precio_kg).toLocaleString('es-AR')}/Kg)</option>`).join('');
+  }
 }
 
 function populateClientDatalists() {
@@ -615,6 +639,8 @@ function setupEventListeners() {
   });
 
   document.getElementById('tbCliente').addEventListener('input', updateTicketBuilderClientAlert);
+  document.getElementById('btnTbCanalMinorista').addEventListener('click', () => setTicketBuilderCanal('Minorista', true));
+  document.getElementById('btnTbCanalMayorista').addEventListener('click', () => setTicketBuilderCanal('Mayorista', true));
   document.getElementById('tbAddCorte').addEventListener('change', updateTbOfferHint);
   document.getElementById('btnTbAddCorte').addEventListener('click', handleTbAddCorte);
   document.getElementById('tbDescuento').addEventListener('input', updateTicketBuilderTotals);
@@ -682,8 +708,10 @@ function setupEventListeners() {
   // Dashboard Métricas
   const monthFilterEl = document.getElementById('dashMonthFilter');
   const yearFilterEl = document.getElementById('dashYearFilter');
+  const canalFilterEl = document.getElementById('dashCanalFilter');
   if (monthFilterEl) monthFilterEl.addEventListener('change', () => { renderDashboard(); renderCharts(); });
   if (yearFilterEl) yearFilterEl.addEventListener('change', () => { populatePeriodFilters(false); renderDashboard(); renderCharts(); });
+  if (canalFilterEl) canalFilterEl.addEventListener('change', () => { renderDashboard(); renderCharts(); });
 
   const btnCurrentMonth = document.getElementById('btnQuickCurrentMonth');
   if (btnCurrentMonth) {
@@ -921,6 +949,9 @@ function renderTickets() {
     const retiroBadge = (t.estado_entrega !== 'Por Pesar' && !t.retirado_lucas)
       ? '<span class="badge badge-amber">📦 Sin sumar a Lucas</span>'
       : '';
+    const canalBadge = t.canal === 'Mayorista'
+      ? '<span class="badge badge-purple">📦 Mayorista</span>'
+      : '';
 
     let actionBtns = '';
     if (t.estado_entrega === 'Por Pesar') {
@@ -968,6 +999,7 @@ function renderTickets() {
         <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
           <strong style="color: var(--accent-green); font-size: 1.15rem;">${formatMoney(t.total_ticket)}</strong>
           <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end;">
+            ${canalBadge}
             ${entregaBadge}
             ${pagoBadge}
             ${retiroBadge}
@@ -1076,9 +1108,37 @@ function handleCopiarPedidoLucas() {
 // ====================================================================
 // 6. MODAL TICKET BUILDER (CREAR / PESAR KILOS / EDITAR CORTES)
 // ====================================================================
+window.setTicketBuilderCanal = function(canal = 'Minorista', recalculateExisting = false) {
+  const cleanCanal = canal === 'Mayorista' ? 'Mayorista' : 'Minorista';
+  const input = document.getElementById('tbCanal');
+  if (input) input.value = cleanCanal;
+
+  const btnMin = document.getElementById('btnTbCanalMinorista');
+  const btnMay = document.getElementById('btnTbCanalMayorista');
+  if (btnMin) btnMin.classList.toggle('active', cleanCanal === 'Minorista');
+  if (btnMay) btnMay.classList.toggle('active', cleanCanal === 'Mayorista');
+
+  populateProductSelects(cleanCanal);
+
+  if (recalculateExisting && AppState.builderItems.length > 0) {
+    AppState.builderItems.forEach(it => {
+      const prod = AppState.productos.find(p => p.corte === it.corte);
+      if (prod) {
+        it.precio_x_kg = getProductPriceByCanal(prod, cleanCanal);
+      }
+    });
+    renderTicketBuilderItems();
+  } else {
+    updateTicketBuilderTotals();
+  }
+};
+
 window.openNewTicketModal = function(preClientName = '') {
-  populateProductSelects();
   const hoy = new Date().toISOString().split('T')[0];
+  const matchedClient = preClientName
+    ? AppState.clientes.find(c => c.nombre && c.nombre.toLowerCase() === preClientName.trim().toLowerCase())
+    : null;
+  const initCanal = matchedClient && matchedClient.tipo === 'Mayorista' ? 'Mayorista' : 'Minorista';
 
   document.getElementById('tbModalTitle').textContent = '➕ Nuevo Ticket / Pedido';
   document.getElementById('tbModalSub').textContent = 'Cargá los cortes pedidos o pesados en un solo lugar';
@@ -1092,6 +1152,7 @@ window.openNewTicketModal = function(preClientName = '') {
   document.getElementById('btnTbSaveAndWeigh').style.display = 'none';
 
   AppState.builderItems = [];
+  setTicketBuilderCanal(initCanal, false);
   renderTicketBuilderItems();
   updateTicketBuilderClientAlert();
   document.getElementById('ticketBuilderModal').classList.add('active');
@@ -1109,7 +1170,7 @@ function openTicketEditor(ticketId, isWeighMode) {
   const t = AppState.ventas.find(x => String(x.id_ticket) === String(ticketId));
   if (!t) return;
 
-  populateProductSelects();
+  const ticketCanal = t.canal === 'Mayorista' ? 'Mayorista' : 'Minorista';
   document.getElementById('tbEditId').value = t.id_ticket;
   document.getElementById('tbModalTitle').textContent = isWeighMode ? '⚖️ Cargar Pesos Reales de Balanza' : '✏️ Editar Ticket';
   document.getElementById('tbModalSub').textContent = `#${t.id_ticket} — ${t.cliente}`;
@@ -1130,6 +1191,7 @@ function openTicketEditor(ticketId, isWeighMode) {
     precio_x_kg: Number(it.precio_x_kg) || 0
   }));
 
+  setTicketBuilderCanal(ticketCanal, false);
   renderTicketBuilderItems();
   updateTicketBuilderClientAlert();
   document.getElementById('ticketBuilderModal').classList.add('active');
@@ -1141,10 +1203,18 @@ function updateTicketBuilderClientAlert() {
   const info = document.getElementById('tbClienteInfo');
   const box = document.getElementById('tbWalletAlertBox');
   const text = document.getElementById('tbWalletAlertText');
+  const isNewTicket = !document.getElementById('tbEditId').value;
 
   if (match) {
     info.style.display = 'block';
-    info.textContent = `📞 ${match.telefono || 'Sin tel.'} | 📍 ${match.domicilio || 'Sin dirección'}`;
+    const tipoTxt = match.tipo === 'Mayorista' ? '📦 Mayorista' : '🛍️ Minorista';
+    info.textContent = `${tipoTxt} • 📞 ${match.telefono || 'Sin tel.'} | 📍 ${match.domicilio || 'Sin dirección'}`;
+
+    // Si es un ticket nuevo y el cliente está marcado como Mayorista, pasar automáticamente a Lista Mayorista
+    if (isNewTicket && match.tipo === 'Mayorista' && document.getElementById('tbCanal')?.value !== 'Mayorista') {
+      setTicketBuilderCanal('Mayorista', true);
+    }
+
     if (match.saldo > 0) {
       box.style.display = 'flex';
       box.style.borderColor = 'rgba(244, 63, 94, 0.4)';
@@ -1185,9 +1255,13 @@ function handleTbAddCorte() {
     return;
   }
 
-  const prod = AppState.productos.find(p => p.corte === corte) || { costo_kg: 0, precio_kg: 0 };
+  const canal = document.getElementById('tbCanal')?.value || 'Minorista';
+  const prod = AppState.productos.find(p => p.corte === corte) || { costo_kg: 0, precio_kg: 0, precio_mayorista: 0 };
   const offer = AppState.ofertas.find(o => o.activa && o.corte === corte);
-  const precio = offer ? Number(offer.valor) : Number(prod.precio_kg);
+  let precio = getProductPriceByCanal(prod, canal);
+  if (canal === 'Minorista' && offer) {
+    precio = Number(offer.valor);
+  }
 
   AppState.builderItems.push({
     corte,
@@ -1276,10 +1350,35 @@ function updateTicketBuilderTotals() {
   document.getElementById('tbLiveCosto').textContent = formatMoney(roundMoney(costo));
   document.getElementById('tbLiveTotal').textContent = formatMoney(roundMoney(total));
   document.getElementById('tbLiveGanancia').textContent = formatMoney(roundMoney(gan));
+
+  // Aviso de canal y sugerencia automática por volumen (>= 10 Kg)
+  const canal = document.getElementById('tbCanal')?.value || 'Minorista';
+  const hint = document.getElementById('tbCanalHint');
+  if (hint) {
+    if (canal === 'Mayorista') {
+      hint.style.display = 'block';
+      hint.style.background = 'rgba(139, 92, 246, 0.15)';
+      hint.style.border = '1px solid rgba(139, 92, 246, 0.35)';
+      hint.style.color = '#ddd6fe';
+      hint.innerHTML = '📦 Usando <strong>Lista Mayorista</strong> (si un corte no tiene precio mayorista cargado, toma el minorista).';
+    } else if (kg >= 10) {
+      hint.style.display = 'flex';
+      hint.style.justifyContent = 'space-between';
+      hint.style.alignItems = 'center';
+      hint.style.gap = '8px';
+      hint.style.background = 'rgba(59, 130, 246, 0.15)';
+      hint.style.border = '1px solid rgba(59, 130, 246, 0.35)';
+      hint.style.color = '#bfdbfe';
+      hint.innerHTML = '<span>💡 Lleva 10+ Kg: ¿querés aplicar Lista Mayorista?</span><button type="button" class="btn btn-sm btn-secondary" style="padding: 3px 8px; font-size: 0.75rem;" onclick="setTicketBuilderCanal(\'Mayorista\', true)">Pasar a Mayorista</button>';
+    } else {
+      hint.style.display = 'none';
+    }
+  }
 }
 
 function saveTicketBuilder(forcedEstado = null) {
   const editId = document.getElementById('tbEditId').value;
+  const canal = document.getElementById('tbCanal')?.value || 'Minorista';
   const fecha = document.getElementById('tbFecha').value;
   const fechaEntrega = document.getElementById('tbFechaEntrega').value || fecha;
   const cliente = document.getElementById('tbCliente').value.trim();
@@ -1338,6 +1437,7 @@ function saveTicketBuilder(forcedEstado = null) {
     fecha_entrega: fechaEntrega,
     mes: getMesNombre(fecha),
     cliente,
+    canal,
     items,
     subtotal_venta: roundMoney(subtotalRaw),
     descuento_ticket: roundMoney(descuento),
@@ -1887,11 +1987,15 @@ function renderCortesCatalog() {
     item.className = 'list-item';
     const costo = Number(c.costo_kg) || 0;
     const precio = Number(c.precio_kg) || 0;
+    const mayorista = Number(c.precio_mayorista) || 0;
+    const mayTxt = mayorista > 0
+      ? `<strong style="color: var(--accent-purple);">${formatMoney(mayorista)}/Kg</strong>`
+      : `<span style="color: var(--text-muted);">Sin definir</span>`;
     item.innerHTML = `
       <div class="item-main">
         <div class="item-title" style="font-size: 1rem;">🥩 ${c.corte}</div>
-        <div class="item-desc">Costo: <strong>${formatMoney(costo)}/Kg</strong> | Venta: <strong style="color: var(--accent-green);">${formatMoney(precio)}/Kg</strong></div>
-        <div style="font-size: 0.75rem; color: var(--accent-blue); margin-top: 2px;">Margen: +${formatMoney(precio - costo)}/Kg ${c.notas ? `• 📌 ${c.notas}` : ''}</div>
+        <div class="item-desc">Costo: <strong>${formatMoney(costo)}/Kg</strong> | Minorista: <strong style="color: var(--accent-green);">${formatMoney(precio)}/Kg</strong> | Mayorista: ${mayTxt}</div>
+        <div style="font-size: 0.75rem; color: var(--accent-blue); margin-top: 2px;">Margen Min: +${formatMoney(precio - costo)}/Kg ${mayorista > 0 ? `• May: +${formatMoney(mayorista - costo)}/Kg` : ''} ${c.notas ? `• 📌 ${c.notas}` : ''}</div>
       </div>
       <div class="item-actions">
         <button type="button" class="btn-icon" onclick="openEditCutModal('${c.id || c.corte}')">✏️</button>
@@ -1908,6 +2012,7 @@ function openNewCutModal() {
   document.getElementById('cutName').value = '';
   document.getElementById('cutCost').value = '';
   document.getElementById('cutPrice').value = '';
+  document.getElementById('cutWholesalePrice').value = '';
   document.getElementById('cutNotes').value = '';
   document.getElementById('cutModal').classList.add('active');
 }
@@ -1920,6 +2025,7 @@ window.openEditCutModal = function(cutId) {
   document.getElementById('cutName').value = cut.corte;
   document.getElementById('cutCost').value = cut.costo_kg;
   document.getElementById('cutPrice').value = cut.precio_kg;
+  document.getElementById('cutWholesalePrice').value = cut.precio_mayorista || '';
   document.getElementById('cutNotes').value = cut.notas || '';
   document.getElementById('cutModal').classList.add('active');
 };
@@ -1930,8 +2036,9 @@ function handleSaveCut(e) {
   const name = document.getElementById('cutName').value.trim();
   const cost = parseFloat(document.getElementById('cutCost').value) || 0;
   const price = parseFloat(document.getElementById('cutPrice').value) || 0;
+  const wholesalePrice = parseFloat(document.getElementById('cutWholesalePrice').value) || 0;
   const notes = document.getElementById('cutNotes').value.trim();
-  if (!name || cost <= 0 || price <= 0) return alert('Completá nombre, costo y precio.');
+  if (!name || cost <= 0 || price <= 0) return alert('Completá nombre, costo y precio minorista.');
 
   let cutObj;
   if (id) {
@@ -1940,11 +2047,12 @@ function handleSaveCut(e) {
       cutObj.corte = name;
       cutObj.costo_kg = cost;
       cutObj.precio_kg = price;
+      cutObj.precio_mayorista = wholesalePrice;
       cutObj.ganancia_kg = price - cost;
       cutObj.notas = notes;
     }
   } else {
-    cutObj = { id: String(Date.now()), corte: name, costo_kg: cost, precio_kg: price, ganancia_kg: price - cost, notas };
+    cutObj = { id: String(Date.now()), corte: name, costo_kg: cost, precio_kg: price, precio_mayorista: wholesalePrice, ganancia_kg: price - cost, notas };
     AppState.productos.push(cutObj);
   }
 
@@ -2086,9 +2194,11 @@ function renderClientes(searchQuery = '') {
     if (c.saldo > 0) saldoBadge = `<span class="badge badge-red">Debe ${formatMoney(c.saldo)}</span>`;
     else if (c.saldo < 0) saldoBadge = `<span class="badge badge-green">+${formatMoney(Math.abs(c.saldo))} a favor</span>`;
 
+    const tipoBadge = c.tipo === 'Mayorista' ? '<span class="badge badge-purple">📦 Mayorista</span>' : '';
+
     item.innerHTML = `
       <div class="item-main">
-        <div class="item-title">${c.nombre} ${saldoBadge}</div>
+        <div class="item-title">${c.nombre} ${tipoBadge} ${saldoBadge}</div>
         <div class="item-desc">📞 ${c.telefono || 'Sin tel.'} | 📍 ${c.domicilio || 'Sin dirección'}</div>
       </div>
       <div class="item-actions">
@@ -2105,6 +2215,7 @@ function openNewClientModal() {
   document.getElementById('clientEditModalTitle').textContent = 'Nuevo Cliente';
   document.getElementById('editClientId').value = '';
   document.getElementById('clientEditName').value = '';
+  document.getElementById('clientEditTipo').value = 'Minorista';
   document.getElementById('clientEditPhone').value = '';
   document.getElementById('clientEditAddress').value = '';
   document.getElementById('clientEditNotes').value = '';
@@ -2117,6 +2228,7 @@ window.openEditClientModal = function(clientId) {
   document.getElementById('clientEditModalTitle').textContent = 'Editar Cliente';
   document.getElementById('editClientId').value = c.id || c.nombre;
   document.getElementById('clientEditName').value = c.nombre;
+  document.getElementById('clientEditTipo').value = c.tipo === 'Mayorista' ? 'Mayorista' : 'Minorista';
   document.getElementById('clientEditPhone').value = c.telefono;
   document.getElementById('clientEditAddress').value = c.domicilio;
   document.getElementById('clientEditNotes').value = c.notas;
@@ -2127,6 +2239,7 @@ function handleSaveClient(e) {
   e.preventDefault();
   const id = document.getElementById('editClientId').value;
   const name = document.getElementById('clientEditName').value.trim();
+  const tipo = document.getElementById('clientEditTipo').value === 'Mayorista' ? 'Mayorista' : 'Minorista';
   const phone = document.getElementById('clientEditPhone').value.trim();
   const address = document.getElementById('clientEditAddress').value.trim();
   const notes = document.getElementById('clientEditNotes').value.trim();
@@ -2138,13 +2251,14 @@ function handleSaveClient(e) {
     clientObj = AppState.clientes.find(x => String(x.id) === String(id) || x.nombre === id);
     if (clientObj) {
       clientObj.nombre = name;
+      clientObj.tipo = tipo;
       clientObj.telefono = phone;
       clientObj.telefono_whatsapp = cleanTel;
       clientObj.domicilio = address;
       clientObj.notas = notes;
     }
   } else {
-    clientObj = { id: String(Date.now()), nombre: name, telefono: phone, telefono_whatsapp: cleanTel, domicilio: address, notas, saldo: 0 };
+    clientObj = { id: String(Date.now()), nombre: name, tipo, telefono: phone, telefono_whatsapp: cleanTel, domicilio: address, notas, saldo: 0 };
     AppState.clientes.push(clientObj);
   }
 
@@ -2243,8 +2357,10 @@ window.abrirFichaCliente = function(nombreCliente) {
 function renderDashboard() {
   const yearSelect = document.getElementById('dashYearFilter');
   const monthSelect = document.getElementById('dashMonthFilter');
+  const canalSelect = document.getElementById('dashCanalFilter');
   const filterYear = yearSelect ? yearSelect.value : '2026';
   const filterMonth = monthSelect ? monthSelect.value : 'all';
+  const filterCanal = canalSelect ? canalSelect.value : 'all';
 
   // Métricas contables sobre tickets reales entregados
   const filtered = AppState.ventas.filter(v => {
@@ -2252,8 +2368,10 @@ function renderDashboard() {
     const vDate = v.fecha || '';
     const vYear = vDate ? vDate.split('-')[0] : '2026';
     const vMes = v.mes || getMesNombre(vDate);
+    const vCanal = v.canal || 'Minorista';
     if (filterYear !== 'all' && vYear !== filterYear) return false;
     if (filterMonth !== 'all' && vMes.toLowerCase() !== filterMonth.toLowerCase()) return false;
+    if (filterCanal !== 'all' && vCanal !== filterCanal) return false;
     return true;
   });
 
@@ -2262,6 +2380,8 @@ function renderDashboard() {
   else if (filterYear !== 'all' && filterMonth === 'all') periodStr = `Año ${filterYear} Completo`;
   else if (filterYear === 'all') periodStr = `Mes de ${filterMonth} (Todos los Años)`;
   else periodStr = `${filterMonth} ${filterYear}`;
+
+  if (filterCanal !== 'all') periodStr += ` • ${filterCanal}`;
 
   document.getElementById('dashActivePeriodText').textContent = `Período: ${periodStr}`;
   document.getElementById('dashPeriodSalesCountBadge').textContent = `${filtered.length} tickets`;
@@ -2319,11 +2439,12 @@ function renderDashboard() {
     const cobrarBtn = saldo > 0
       ? `<button type="button" class="btn btn-sm btn-primary" onclick="openCobroModal('${v.id_ticket}')" title="Registrar Pago">💵 Cobrar</button>`
       : '';
+    const canalBadge = v.canal === 'Mayorista' ? '<span class="badge badge-purple">📦 Mayorista</span>' : '';
 
     item.innerHTML = `
       <div class="item-main">
         <div class="item-title">
-          ${v.cliente} <span style="font-size: 0.75rem; color: var(--accent-blue); font-weight: normal;">#${v.id_ticket}</span>
+          ${v.cliente} <span style="font-size: 0.75rem; color: var(--accent-blue); font-weight: normal;">#${v.id_ticket}</span> ${canalBadge}
         </div>
         <div class="item-desc">
           ${formatDateAR(v.fecha)} | ${v.detalle_cortes} • ${v.kg_vendidos} Kg • ${v.medio_pago || 'MP'}
@@ -2369,8 +2490,10 @@ function renderCharts() {
   if (typeof Chart === 'undefined') return;
   const yearSelect = document.getElementById('dashYearFilter');
   const monthSelect = document.getElementById('dashMonthFilter');
+  const canalSelect = document.getElementById('dashCanalFilter');
   const filterYear = yearSelect ? yearSelect.value : '2026';
   const filterMonth = monthSelect ? monthSelect.value : 'all';
+  const filterCanal = canalSelect ? canalSelect.value : 'all';
 
   const mesesOrdenados = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
   const salesByMonth = {}, profitByMonth = {};
@@ -2378,6 +2501,7 @@ function renderCharts() {
 
   AppState.ventas.forEach(v => {
     if (v.estado_entrega === 'Por Pesar') return;
+    if (filterCanal !== 'all' && (v.canal || 'Minorista') !== filterCanal) return;
     const vDate = v.fecha || '';
     const vYear = vDate ? vDate.split('-')[0] : '2026';
     if (filterYear === 'all' || vYear === filterYear) {
@@ -2432,6 +2556,7 @@ function renderCharts() {
     const vMes = v.mes || getMesNombre(vDate);
     if (filterYear !== 'all' && vYear !== filterYear) return;
     if (filterMonth !== 'all' && vMes.toLowerCase() !== filterMonth.toLowerCase()) return;
+    if (filterCanal !== 'all' && (v.canal || 'Minorista') !== filterCanal) return;
 
     (v.items || []).forEach(it => {
       if (it.corte) cutsTally[it.corte] = roundKilos((cutsTally[it.corte] || 0) + (Number(it.kg_vendidos) || 0));
